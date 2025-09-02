@@ -1,0 +1,61 @@
+# Copilot Instructions for Relationship Types Analysis
+
+## Overview
+This document provides instructions for analyzing and documenting relationship types in Power BI semantic models to ensure accurate report generation and proper data model structure.
+
+## Relationship Types Validation Requirements
+
+To ensure accurate report generation, clearly specify the nature of relationships (active or inactive) and their cardinality. Mark whether a relationship is **One-to-One**, **One-to-Many**, or **Many-to-Many**.
+
+## 🔹 Relationship Analysis Table Structure
+
+| **From Table** | **From Column** | **To Table** | **To Column** | **Cardinality** | **Relationship Type** | **Status** | **Cross Filter Direction** | **Is Clearly Specified?** | **Recommendation** |
+|---|---|---|---|---|---|---|---|---|---|
+| Sales | CustomerID | Customer | CustomerID | One-to-Many | Active | Active | Single | Yes | ✅ Properly defined |
+| Product | CategoryID | Category | CategoryID | Many-to-One | Active | Active | Both | Yes | ✅ Properly defined |
+
+## VALIDATION CRITERIA:
+
+### Relationship Cardinality
+- **One-to-One**: Each record in the first table relates to exactly one record in the second table
+- **One-to-Many**: Each record in the first table can relate to multiple records in the second table
+- **Many-to-Many**: Records in both tables can relate to multiple records in the other table
+
+### Relationship Status
+- **Active**: The relationship is actively used for filtering and calculations
+- **Inactive**: The relationship exists but is not used by default for filtering
+
+### Cross Filter Direction
+- **Single**: Filters flow in one direction only
+- **Both**: Filters flow in both directions between tables
+
+### Clear Specification Requirements
+- Relationship cardinality must be explicitly defined
+- Active/inactive status must be clearly marked
+- Cross filter direction must be specified
+- Purpose and business logic should be documented
+
+## ANALYSIS GUIDELINES:
+
+### Best Practices for Relationship Types
+1. **Clearly Define Cardinality**: Always specify whether relationships are One-to-One, One-to-Many, or Many-to-Many
+2. **Document Status**: Mark relationships as Active or Inactive with clear reasoning
+3. **Filter Direction**: Specify cross filter direction based on business requirements
+4. **Validation**: Ensure relationships support accurate report generation
+
+### Common Issues to Identify
+- Ambiguous relationship cardinality
+- Unclear active/inactive status
+- Missing cross filter direction specification
+- Relationships that may cause circular dependencies
+
+### Recommendations Format
+- **Clear Specification**: Provide explicit cardinality and status
+- **Documentation**: Add business context for relationship purpose
+- **Optimization**: Suggest improvements for better performance
+- **Validation**: Ensure relationships support reporting requirements
+
+---
+
+*Last Updated: August 28, 2025*
+*Reference: Power BI Relationship Types Best Practices*

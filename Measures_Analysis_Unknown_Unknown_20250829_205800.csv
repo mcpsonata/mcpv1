@@ -1,0 +1,2588 @@
+﻿Table Name,Measure Name,Calculation Type,Complexity Level,Has Description,Has Format String,Data Type,Expression Length,Is Hidden,Standardization Score,Best Practices Score,Overall Score,Status,Priority,Recommendations,Full Expression,Meets Best Practices?,Standardized Calculation Logic?,Clear and Understandable?
+factouiapfinancials,Actual,Complex multi-step calculation,High,Yes,Yes,Double,640,No,0.7,0.6,0.65,⚠️ Some issues found,Needs Improvement,Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero,"VAR IsACR = FALSE
+    // IF (
+    //     SELECTEDVALUE ( 'dimsolutionareacustomhierarchy'[isacr] ) = 1,
+    //     TRUE,
+    //     FALSE
+    // )
+VAR KeySAActual =
+    SWITCH (
+        TRUE,
+        IsACR, SUM ( 'factouiapfinancials'[acractuals] ),
+        SUM ( 'factouiapfinancials'[fra] )
+    )
+
+
+VAR IsMemo =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+VAR IsAI =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+
+RETURN
+    SWITCH (
+        TRUE (),
+        IsAI, [# AI Actual Combined1],
+        IsMemo, [# Memo Actual],
+        KeySAActual
+    )",No,No,No
+factouiapfinancials,Var to Budget,Calculated measure with business logic,Medium,Yes,Yes,Double,89,No,0.9,0.7,0.8,⚠️ Some issues found,Needs Improvement,Measure follows good practices,"IF( ISBLANK([Budget] )|| ISBLANK([Actual]) || [Budget] = 0, BLANK(), [Actual] - [Budget])",No,Yes,Yes
+factouiapfinancials,Var to Forecast,Calculated measure with business logic,Medium,No,Yes,Double,95,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Follow Power BI best practices for measure development,"IF( ISBLANK([Forecast] )|| ISBLANK([Actual]) || [Forecast] = 0, BLANK(), [Actual] - [Forecast])",No,No,No
+factouiapfinancials,Total ACR Actual,Calculated measure with business logic,Medium,No,Yes,Double,118,No,0.7,0.5,0.6,⚠️ Some issues found,Needs Improvement,Add a clear description explaining what this measure calculates; Use DIVIDE() function instead of / operator to handle division by zero; Follow Power BI best practices for measure development,"CALCULATE(SUM(factouiapfinancials[fra]),
+KEEPFILTERS(dimsolutionareacustomhierarchy[type]  = ""ACR (excl. DC/PRACR)"")
+)",No,No,No
+factouiapfinancials,Security (billed + ACR) Actual,Complex multi-step calculation,High,No,Yes,Double,208,No,0.4,0.5,0.45,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE(sum(factouiapfinancials[fra]),
+KEEPFILTERS( 'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" || 'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR"")
+)",No,No,No
+factouiapfinancials,AI FRA Actual,Undocumented or unclear calculation,Low,No,Yes,Double,17,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[AI Total Actual],No,No,No
+factouiapfinancials,Var to Budget QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,115,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Forecast QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,117,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Forecast],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,115,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Forecast YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,117,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Forecast],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Budget,Complex multi-step calculation,High,No,Yes,Double,454,No,0.4,0.35,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR KeySABudget =
+    SUM ( 'factouiapfinancials'[frabudget] )
+VAR IsMemo =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+VAR IsAI =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+VAR ret =
+    SWITCH (
+        TRUE (),
+        IsAI, [# AI Budget Combined1],
+        IsMemo, [# Memo Budget],
+        KeySABudget
+    )
+
+RETURN IF(ret = 0 || ISBLANK(ret), BLANK(), ret)",No,No,No
+factouiapfinancials,Forecast,Complex multi-step calculation,High,No,No,Double,465,No,0.3,0.15,0.23,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR KeySAForecast = 
+    SUM( 'factouiapfinancials'[fraforecast] )
+VAR IsMemo =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+VAR IsAI =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+VAR ret = 
+    SWITCH (
+        TRUE (),
+        IsAI, [# AI Forecast Combined1],
+        IsMemo, [# Memo Forecast],
+        KeySAForecast
+    )
+
+RETURN IF(ret = 0 || ISBLANK(ret), BLANK(), ret)",No,No,No
+factouiapfinancials,BDGT,Complex multi-step calculation,High,No,Yes,Double,388,No,0.4,0.35,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR BudgetCY =
+CALCULATE (
+    [Budget],
+    KEEPFILTERS('dimfiscalmonth'[isYTD] = 1)
+)
+
+VAR ActualPY =
+CALCULATE (
+    [Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( BudgetCY ) || ISBLANK ( ActualPY ) || ActualPY = 0 || BudgetCY = 0,
+        BLANK (),
+        DIVIDE (
+            BudgetCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,FCST,Ratio or percentage calculation,High,No,Yes,Double,269,No,0.4,0.55,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR ForecastCQ =
+CALCULATE (
+    [Forecast],
+    'dimfiscalmonth'[isqtd] = 1
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCQ ) || ISBLANK ( [Actual QTD PY] ),
+        BLANK (),
+        DIVIDE(
+            ForecastCQ,
+            [Actual QTD PY] 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,YoY QTD,Ratio or percentage calculation,High,No,Yes,Double,203,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [Actual QTD]) || ISBLANK ( [Actual QTD PY] ) || [Actual QTD PY] = 0,
+        BLANK (),
+        DIVIDE(
+            [Actual QTD],
+            [Actual QTD PY]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Actual QTD,Undocumented or unclear calculation,Medium,Yes,Yes,Double,108,No,0.9,0.7,0.8,⚠️ Some issues found,Needs Improvement,Review and improve calculation logic for clarity,"CALCULATE (
+    [Actual],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,Yes,Yes
+factouiapfinancials,Actual YTD,Undocumented or unclear calculation,Medium,Yes,Yes,Double,108,No,0.9,0.7,0.8,⚠️ Some issues found,Needs Improvement,Review and improve calculation logic for clarity,"CALCULATE (
+    [Actual],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,Yes,Yes
+factouiapfinancials,Q-1 Growth KSA,Ratio or percentage calculation,High,No,Yes,Double,531,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual KSA],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY, 0) = 0 || ROUND(ActualCY, 0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-2 Growth KSA,Ratio or percentage calculation,High,No,Yes,Double,529,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual KSA],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-3 Growth KSA,Ratio or percentage calculation,High,No,Yes,Double,529,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual KSA],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-4 Growth KSA,Ratio or percentage calculation,High,No,Yes,Double,529,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual KSA],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Current YTD,"Simple aggregation (SUM, COUNT, etc.)",Medium,No,Yes,Double,79,No,0.7,0.5,0.6,⚠️ Some issues found,Needs Improvement,Add a clear description explaining what this measure calculates; Follow Power BI best practices for measure development,"CALCULATE(
+    SUM('factouiapfinancials'[fra]),
+    'dimfiscalmonth'[isYTD]=1
+)",No,No,No
+factouiapfinancials,Actual QTD PY,Undocumented or unclear calculation,Medium,No,Yes,Double,85,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+        [Actual PY],
+        KEEPFILTERS(dimfiscalmonth[isQTD] = 1)
+    )",No,No,No
+factouiapfinancials,Actual YTD PY,Undocumented or unclear calculation,Medium,No,Yes,Double,85,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+        [Actual PY],
+        KEEPFILTERS(dimfiscalmonth[isYTD] = 1)
+    )",No,No,No
+factouiapfinancials,YoY YTD,Ratio or percentage calculation,High,No,Yes,Double,203,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [Actual YTD]) || ISBLANK ( [Actual YTD PY] ) || [Actual YTD PY] = 0,
+        BLANK (),
+        DIVIDE(
+            [Actual YTD],
+            [Actual YTD PY]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Refresh Banner,Complex multi-step calculation,High,No,No,String,454,No,0.3,0.1,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","""QTD is showing "" &
+CONCATENATEX (
+    SUMMARIZE (
+        FILTER (
+            'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1
+        ),
+        'dimfiscalmonth'[fiscalmonthname],
+        'dimfiscalmonth'[fiscalmonthid]
+    ),
+    FORMAT(DATE(1, MONTH('dimfiscalmonth'[fiscalmonthname]), 1), ""MMMM""), "", "", 'dimfiscalmonth'[fiscalmonthid],
+    ASC
+)
+& "".
+YTD is showing July - ""
+        & [Last Closed Month]
+        & "".
+Month close changes on the 6th.""",No,No,No
+factouiapfinancials,Last Refresh,Undocumented or unclear calculation,Low,No,Yes,DateTime,7,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,TODAY(),No,No,No
+factouiapfinancials,Landing Page Actual QTD Combined,Complex multi-step calculation,High,No,No,Double,3641,No,0.3,0.1,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR FRATotal =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] <> BLANK () ),
+        KEEPFILTERS ( NOT ( dimsolutionareacustomhierarchy[solutionarea] IN { ""Nuance Healthcare"" } ) ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR MWAndSecurity =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea]
+            IN { ""MW & Security Billed"", ""Security ACR"" } ),
+        KEEPFILTERS ( dimproducthierarchy[commercialworkload] <> ""Commercial Devices"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Infra"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DigitalAndAppInnovation =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Digital & App Innovation"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DataAndAI =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Data & AI"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR BusinessApplications =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Business Applications"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR ACR =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[acractuals] ),
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Security =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[securityfra] ),
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+        // KEEPFILTERS ( factouiapfinancials[solutionarea] = ""Modern Work & Security"" ),
+        // KEEPFILTERS ( factouiapfinancials[dataset] = ""Security"" )
+    )
+    // CALCULATE (
+    //     SUM ( 'factouiapfinancials'[fra] ),
+    //     KEEPFILTERS ( dimfiscalmonth[isQTD] = 1 ),
+    //     REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+    //     KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Security ACR"" )
+    // )
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE ( dimmemocustomhierarchy[Category2] ),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAndAppInnovation,
+        ""Data & AI"", DataAndAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWAndSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,Landing Page Budget QTD Combined,Complex multi-step calculation,High,No,No,Double,3841,No,0.4,0.15,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR FRATotal = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] <> BLANK() ),
+        KEEPFILTERS ( NOT(dimsolutionareacustomhierarchy[solutionarea] IN {""Nuance Healthcare""})),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR MWSecurity = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        KEEPFILTERS( 
+            dimsolutionareacustomhierarchy[solutionarea] IN {""MW & Security Billed"",""Security ACR""}
+        ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionareacustomgroup1] <> ""Devices""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+    
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Infra""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DigitalAppInnovation = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Digital & App Innovation""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DataAI = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Data & AI""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR BusinessApplications = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Business Applications""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR ACR = CALCULATE (
+        SUM('factouiapfinancials'[acrbudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Security = CALCULATE (
+        SUM('factouiapfinancials'[frabudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS (
+            factouiapfinancials[solutionarea] = ""Modern Work & Security"" &&
+            factouiapfinancials[dataset] = ""Security""
+        )
+    )
+    +CALCULATE (
+        SUM('factouiapfinancials'[frabudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea] = ""Security ACR""
+        )
+    )
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE(dimmemocustomhierarchy[Category2]),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAppInnovation,
+        ""Data & AI"", DataAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK()
+    )",No,No,No
+factouiapfinancials,Landing Page Forecast QTD Combined,Complex multi-step calculation,High,No,Yes,Double,3422,No,0.6,0.4,0.5,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Follow Power BI best practices for measure development,"VAR FRATotal = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR MWSecurity = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        KEEPFILTERS( 
+            dimsolutionareacustomhierarchy[solutionarea] IN {""MW & Security Billed"",""Security ACR""}
+        ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionareacustomgroup1] <> ""Devices""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+    
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Infra""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DigitalAppInnovation = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Digital & App Innovation""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DataAI = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Data & AI""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR BusinessApplications = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Business Applications""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR ACR = CALCULATE (
+        SUM('factouiapfinancials'[acrforecast]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        KEEPFILTERS (
+            dimacradjustmenttype[ACRAdjustmentType] = ""N/A""
+        ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Security = CALCULATE (
+        SUM('factouiapfinancials'[securityfraforecast]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS (
+            factouiapfinancials[solutionarea] = ""Modern Work & Security""
+        ),
+        KEEPFILTERS(factouiapfinancials[dataset] = ""Security"")
+    )
+
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE(dimmemocustomhierarchy[Category2]),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAppInnovation,
+        ""Data & AI"", DataAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK()
+    )",No,No,No
+factouiapfinancials,Landing Page Actual YTD Combined,Complex multi-step calculation,High,No,Yes,Double,3667,No,0.5,0.35,0.42,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR FRATotal =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] <> BLANK () ),
+        KEEPFILTERS ( NOT ( dimsolutionareacustomhierarchy[solutionarea] IN { ""Nuance Healthcare"" } ) ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR MWAndSecurity =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] IN { ""MW & Security Billed"", ""Security ACR"" } ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionareacustomgroup1] <> ""Devices"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER ( dimsolutionareacustomhierarchy, [solutionarea] = ""Infra"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DigitalAndAppInnovation =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Digital & App Innovation""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DataAndAI =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER ( dimsolutionareacustomhierarchy, [solutionarea] = ""Data & AI"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR BusinessApplications =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER ( dimsolutionareacustomhierarchy, [solutionarea] = ""Business Applications"" ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR ACR =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[acractuals] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Security =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS ( factouiapfinancials[solutionarea] = ""Modern Work & Security"" ),
+        KEEPFILTERS ( factouiapfinancials[dataset] = ""Security"" )
+    ) +
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] = ""Security ACR"" )
+    )
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE ( dimmemocustomhierarchy[Category2] ),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAndAppInnovation,
+        ""Data & AI"", DataAndAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWAndSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,Landing Page VTB YTD Combined,Undocumented or unclear calculation,Medium,No,Yes,Double,71,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[Landing Page Actual YTD Combined] - [Landing Page Budget YTD Combined],No,No,No
+factouiapfinancials,Landing Page VTB QTD Combined,Undocumented or unclear calculation,Medium,No,Yes,Double,71,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[Landing Page Actual QTD Combined] - [Landing Page Budget QTD Combined],No,No,No
+factouiapfinancials,Landing Page VTF QTD Combined,Undocumented or unclear calculation,Medium,No,Yes,Double,73,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[Landing Page Actual QTD Combined] - [Landing Page Forecast QTD Combined],No,No,No
+factouiapfinancials,CCCV Actual,Undocumented or unclear calculation,Medium,No,No,Double,148,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ('factouiapfinancials'[fra]),
+    KEEPFILTERS( (
+       'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue""
+    )
+))",No,No,No
+factouiapfinancials,MACC Actual,Undocumented or unclear calculation,Low,No,No,Double,37,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM (factmaccfinancials[maccactuals]),No,No,No
+factouiapfinancials,Memo Commercial Cloud Actual,Undocumented or unclear calculation,High,No,No,Double,188,No,0.4,0.25,0.33,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[fra]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+    )
+)",No,No,No
+factouiapfinancials,Memo Commercial On-Prem Actual,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.3,0.25,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[fra]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+    )
+)",No,No,No
+factouiapfinancials,# Memo Actual,Complex multi-step calculation,High,No,No,Double,1504,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR selected_measure =
+    SELECTEDVALUE ( dimmemocustomhierarchy[sortordercategory2] )
+
+VAR _TotalACR = CALCULATE (
+        SUM ( factouiapfinancials[fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy [type] = ""ACR (excl. DC/PRACR)"" )
+    )
+
+VAR _SecurityBilledPlusACR = CALCULATE (
+        SUM ( factouiapfinancials[fra] ),
+        KEEPFILTERS (
+            'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" ||
+            'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR""
+        )
+    )
+
+VAR _AIFRA = [AI Copilot AI Actual] + [AI Azure AI FRA Actual]
+
+VAR _MACC = SUM (factmaccfinancials[maccactuals])
+
+VAR _CCCV = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS ( 'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue"" )
+    )
+
+VAR _MemoCommercialCloud = CALCULATE (
+        SUM ( factouiapfinancials[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+        )
+    )
+
+VAR _MemoCommercialOnPrem = CALCULATE (
+        SUM ( factouiapfinancials[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+        )
+    )
+
+RETURN
+    SWITCH (
+        selected_measure,
+        1, _TotalACR,
+        2, _SecurityBilledPlusACR,
+        3, _AIFRA,
+        4, _MACC,
+        5, _CCCV,
+        6, _MemoCommercialCloud,
+        7, _MemoCommercialOnPrem,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,# Memo Budget,Complex multi-step calculation,High,No,No,Double,1533,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR selected_measure =
+    SELECTEDVALUE ( dimmemocustomhierarchy[sortordercategory2] )
+
+VAR _TotalACR = CALCULATE (
+        SUM ( factouiapfinancials[frabudget] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy [type] = ""ACR (excl. DC/PRACR)"" )
+    )
+
+VAR _SecurityBilledPlusACR = CALCULATE (
+        SUM ( factouiapfinancials[frabudget] ),
+        KEEPFILTERS (
+            'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" ||
+            'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR""
+        )
+    )
+
+VAR _AIFRA = [AI Copilot AI Budget] + [AI Azure AI FRA Budget]
+
+VAR _MACC = SUM (factmaccfinancials[maccbudget])
+
+VAR _CCCV = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        KEEPFILTERS ( 'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue"" )
+    )
+
+VAR _MemoCommercialCloud = CALCULATE (
+        SUM ( factouiapfinancials[frabudget] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+        )
+    )
+
+VAR _MemoCommercialOnPrem = CALCULATE (
+        SUM ( factouiapfinancials[frabudget] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+        )
+    )
+
+RETURN
+    SWITCH (
+        selected_measure,
+        1, _TotalACR,
+        2, _SecurityBilledPlusACR,
+        3, _AIFRA,
+        4, _MACC,
+        5, _CCCV,
+        6, _MemoCommercialCloud,
+        7, _MemoCommercialOnPrem,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,# Memo Forecast,Complex multi-step calculation,High,No,No,Double,1549,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR selected_measure =
+    SELECTEDVALUE ( dimmemocustomhierarchy[sortordercategory2] )
+
+VAR _TotalACR = CALCULATE (
+        SUM ( factouiapfinancials[fraforecast] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy [type] = ""ACR (excl. DC/PRACR)"" )
+    )
+
+VAR _SecurityBilledPlusACR = CALCULATE (
+        SUM ( factouiapfinancials[fraforecast] ),
+        KEEPFILTERS (
+            'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" ||
+            'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR""
+        )
+    )
+
+VAR _AIFRA = [AI Copilot AI Forecast] + [AI Azure AI FRA Forecast]
+
+VAR _MACC = SUM (factmaccfinancials[maccforecast])
+
+VAR _CCCV = CALCULATE (
+        SUM ( 'factouiapfinancials'[fraforecast] ),
+        KEEPFILTERS ( 'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue"" )
+    )
+
+VAR _MemoCommercialCloud = CALCULATE (
+        SUM ( factouiapfinancials[fraforecast] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+        )
+    )
+
+VAR _MemoCommercialOnPrem = CALCULATE (
+        SUM ( factouiapfinancials[fraforecast] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+        )
+    )
+
+RETURN
+    SWITCH (
+        selected_measure,
+        1, _TotalACR,
+        2, _SecurityBilledPlusACR,
+        3, _AIFRA,
+        4, _MACC,
+        5, _CCCV,
+        6, _MemoCommercialCloud,
+        7, _MemoCommercialOnPrem,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,AI FRA Budget,Undocumented or unclear calculation,Low,No,Yes,Double,17,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[AI Total Budget],No,No,No
+factouiapfinancials,AI FRA Forecast,Undocumented or unclear calculation,Low,No,Yes,Double,19,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,[AI Total Forecast],No,No,No
+factouiapfinancials,Total ACR Forecast,Calculated measure with business logic,Medium,No,No,Double,135,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE(
+    SUM(factouiapfinancials[fraforecast]),
+    KEEPFILTERS(dimsolutionareacustomhierarchy[type]  = ""ACR (excl. DC/PRACR)"")
+)",No,No,No
+factouiapfinancials,Total ACR Budget,Calculated measure with business logic,Medium,No,Yes,Double,124,No,0.7,0.5,0.6,⚠️ Some issues found,Needs Improvement,Add a clear description explaining what this measure calculates; Use DIVIDE() function instead of / operator to handle division by zero; Follow Power BI best practices for measure development,"CALCULATE(SUM(factouiapfinancials[frabudget]),
+KEEPFILTERS(dimsolutionareacustomhierarchy[type]  = ""ACR (excl. DC/PRACR)"")
+)",No,No,No
+factouiapfinancials,Security (billed + ACR) Budget,Complex multi-step calculation,High,No,Yes,Double,214,No,0.4,0.5,0.45,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE(sum(factouiapfinancials[frabudget]),
+KEEPFILTERS( 'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" || 'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR"")
+)",No,No,No
+factouiapfinancials,Security (billed + ACR) Forecast,Complex multi-step calculation,High,No,Yes,Double,216,No,0.4,0.5,0.45,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE(sum(factouiapfinancials[fraforecast]),
+KEEPFILTERS( 'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" || 'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR"")
+)",No,No,No
+factouiapfinancials,CCCV Budget,Undocumented or unclear calculation,High,No,No,Double,152,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ('factouiapfinancials'[frabudget]),
+    KEEPFILTERS (
+       'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue""
+    )
+)",No,No,No
+factouiapfinancials,CCCV Forecast,Undocumented or unclear calculation,High,No,No,Double,155,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ('factouiapfinancials'[fraforecast]),
+    KEEPFILTERS (
+        'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue""
+    )
+)",No,No,No
+factouiapfinancials,Memo Commercial Cloud Budget,Undocumented or unclear calculation,High,No,No,Double,195,No,0.4,0.25,0.33,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[frabudget]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type]  IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+    )
+)",No,No,No
+factouiapfinancials,Memo Commercial Cloud Forecast,Undocumented or unclear calculation,High,No,No,Double,197,No,0.4,0.25,0.33,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[fraforecast]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type]  IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+    )
+)",No,No,No
+factouiapfinancials,Memo Commercial On-Prem Budget,Undocumented or unclear calculation,Medium,No,No,Double,141,No,0.3,0.25,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[frabudget]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+    )
+)",No,No,No
+factouiapfinancials,Memo Commercial On-Prem Forecast,Undocumented or unclear calculation,Medium,No,No,Double,143,No,0.3,0.25,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[fraforecast]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+    )
+)",No,No,No
+factouiapfinancials,AI M365 Copilot Actual,Undocumented or unclear calculation,Medium,No,Yes,Double,128,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Security Copilot Actual,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot Actual,Undocumented or unclear calculation,Medium,No,No,Double,129,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Builder Actual,Undocumented or unclear calculation,Medium,No,No,Double,126,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""AI Builder"" )
+)",No,No,No
+factouiapfinancials,AI Power Virtual Agents Actual,Undocumented or unclear calculation,Medium,No,No,Double,136,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Power Virtual Agents"" )
+)",No,No,No
+factouiapfinancials,AI Sales Copilot Actual,Undocumented or unclear calculation,Medium,No,No,Double,129,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add currency format string (e.g., '$#,##0'); Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Sales Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Service Copilot Actual,Undocumented or unclear calculation,Medium,No,No,Double,131,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Service Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Infra Actual,Undocumented or unclear calculation,Medium,No,No,Double,127,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)",No,No,No
+factouiapfinancials,AI Azure Open AI Actual,Undocumented or unclear calculation,Medium,No,No,Double,131,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)",No,No,No
+factouiapfinancials,AI Other AI Services Actual,Undocumented or unclear calculation,Low,No,No,Int64,0,No,0.2,0.1,0.15,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",,No,No,No
+factouiapfinancials,AI Azure AI Services Actual,Undocumented or unclear calculation,Medium,No,No,Double,136,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Azure AI FRA Actual,Undocumented or unclear calculation,Medium,No,No,Double,77,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Infra Actual] + [AI Azure AI Services Actual] + [AI Azure Open AI Actual],No,No,No
+factouiapfinancials,AI GitHub Copilot (Billed) Actual,Undocumented or unclear calculation,Medium,No,No,Double,126,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)",No,No,No
+factouiapfinancials,AI D365 Copilot Actual,Undocumented or unclear calculation,Medium,No,No,Double,112,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Builder Actual] + [AI Power Virtual Agents Actual] + [AI Sales Copilot Actual] + [AI Service Copilot Actual],No,No,No
+factouiapfinancials,AI Copilot AI Actual,Undocumented or unclear calculation,Medium,No,No,Double,120,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI M365 Copilot Actual] + [AI Security Copilot Actual] + [AI GitHub Copilot (Billed) Actual] + [AI D365 Copilot Actual],No,No,No
+factouiapfinancials,# AI Actual Combined,Complex multi-step calculation,High,No,No,Double,2370,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR AI_Infra_Actual = CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)
+
+VAR AIAzure_ServicesActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)
+
+VAR Open_AIActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)
+
+VAR M365_CopilotActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)
+
+VAR Security_CopilotActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)
+
+VAR GitHubCopilot_BilledActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)
+
+VAR D365_CopilotActual = 
+[AI Builder Actual] + [AI Power Virtual Agents Actual] + [AI Sales Copilot Actual] + [AI Service Copilot Actual]
+
+VAR AI_TotalActual = [AI Copilot AI Actual] + [AI Azure AI FRA Actual]
+
+
+RETURN 
+
+IF (
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory2])
+    RETURN
+        SWITCH (
+            TRUE(),
+            selectedCategory2 = 16, [AI Azure AI FRA Actual],
+            selectedCategory2 = 17, [AI Copilot AI Actual],
+            AI_TotalActual  // Default if no match for Category2
+        )
+    ,
+    IF (
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory3])
+        RETURN
+            SWITCH (
+                TRUE(),
+                selectedCategory3 = 1, AI_Infra_Actual,
+                selectedCategory3 = 2, AIAzure_ServicesActual,
+                selectedCategory3 = 3, Open_AIActual,
+                selectedCategory3 = 4, M365_CopilotActual,
+                selectedCategory3 = 5, Security_CopilotActual,
+                selectedCategory3 = 6, GitHubCopilot_BilledActual,
+                selectedCategory3 = 7, D365_CopilotActual,
+                AI_TotalActual  // Default if no match for Category3
+            ),
+        AI_TotalActual
+    )
+)",No,No,No
+factouiapfinancials,Actual PY,Complex multi-step calculation,High,No,Yes,Double,652,No,0.5,0.35,0.42,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR IsACR = FALSE
+    // IF (
+    //     SELECTEDVALUE ( 'dimsolutionareacustomhierarchy'[isacr] ) = 1,
+    //     TRUE,
+    //     FALSE
+    // )
+VAR KeySAActual =
+    SWITCH (
+        TRUE,
+        IsACR, SUM ( 'factouiapfinancials'[py_acractuals] ),
+        SUM ( 'factouiapfinancials'[py_fra] )
+    )
+
+
+VAR IsMemo =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+VAR IsAI =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+
+RETURN
+    SWITCH (
+        TRUE (),
+        IsAI, [# AI PY Actual Combined1],
+        IsMemo, [# Memo PY Actual],
+        KeySAActual
+    )",No,No,No
+factouiapfinancials,AI Infra Budget,Undocumented or unclear calculation,Medium,No,No,Double,126,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)",No,No,No
+factouiapfinancials,AI Azure AI Services Budget,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Azure Open AI Budget,Undocumented or unclear calculation,Medium,No,No,Double,130,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)",No,No,No
+factouiapfinancials,AI Other AI Services Budget,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Other AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Azure AI FRA Budget,Undocumented or unclear calculation,Medium,No,No,Double,77,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Infra Budget] + [AI Azure AI Services Budget] + [AI Azure Open AI Budget],No,No,No
+factouiapfinancials,AI M365 Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,134,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Security Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,138,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot (Billed) Budget,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)",No,No,No
+factouiapfinancials,AI D365 Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,112,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Builder Budget] + [AI Power Virtual Agents Budget] + [AI Sales Copilot Budget] + [AI Service Copilot Budget],No,No,No
+factouiapfinancials,AI Copilot AI Budget,Undocumented or unclear calculation,Medium,No,No,Double,120,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI M365 Copilot Budget] + [AI Security Copilot Budget] + [AI GitHub Copilot (Billed) Budget] + [AI D365 Copilot Budget],No,No,No
+factouiapfinancials,AI GitHub Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot"" )
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot - Azure Budget,Undocumented or unclear calculation,Medium,No,No,Double,143,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot - Azure"" )
+)",No,No,No
+factouiapfinancials,AI Builder Budget,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""AI Builder"" )
+)",No,No,No
+factouiapfinancials,AI Power Virtual Agents Budget,Undocumented or unclear calculation,Medium,No,No,Double,142,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Power Virtual Agents"" )
+)",No,No,No
+factouiapfinancials,AI Sales Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add currency format string (e.g., '$#,##0'); Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Sales Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Service Copilot Budget,Undocumented or unclear calculation,Medium,No,No,Double,137,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Service Copilot"" )
+)",No,No,No
+factouiapfinancials,# AI Budget Combined,Complex multi-step calculation,High,No,No,Double,2472,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR AI_InfraBudget = 
+CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)
+
+VAR AI_ServicesBudget = 
+CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)
+
+VAR Azure_OpenAIBudget =
+CALCULATE (
+    SUM ( factouiapfinancials[acrbudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)
+
+VAR M365_CopilotBudget = 
+CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)
+
+VAR Security_CopilotBudget = 
+CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)
+
+VAR GitHubCopilot_Billed = 
+CALCULATE (
+    SUM ( factouiapfinancials[frabudget] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)
+
+VAR D365_CopilotBudget = 
+[AI Builder Budget] + [AI Power Virtual Agents Budget] + [AI Sales Copilot Budget] + [AI Service Copilot Budget]
+
+VAR AI_TotalBudget = [AI Copilot AI Budget] + [AI Azure AI FRA Budget]
+
+RETURN
+
+IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA Budget],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI Budget],
+            AI_TotalBudget  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", AI_InfraBudget,
+                selectedCategory3 = ""Azure AI Services"", AI_ServicesBudget,
+                selectedCategory3 = ""Azure Open AI"", Azure_OpenAIBudget,
+                selectedCategory3 = ""M365 Copilot"", M365_CopilotBudget,
+                selectedCategory3 = ""Copilot for Security"", Security_CopilotBudget,
+                selectedCategory3 = ""GitHub Copilot"", GitHubCopilot_Billed,
+                selectedCategory3 = ""D365 Copilot"", D365_CopilotBudget,
+                AI_TotalBudget  // Default if no match for Category3
+            ),
+        AI_TotalBudget
+    )
+)",No,No,No
+factouiapfinancials,# AI Forecast Combined,Complex multi-step calculation,High,No,No,Double,2554,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR AI_InfraForecast = 
+CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)
+
+VAR Azure_AIServicesForecast =
+CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)
+
+VAR Azure_OpenAIForecast = 
+CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    FILTER ( dimstrategicpillar, [StrategicPillar] = ""Azure OpenAI"" )
+)
+
+VAR M365_CopilotForecast = 
+CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)
+
+VAR Security_CopilotForecast = 
+CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)
+
+VAR GitHub_CopilotBilledForecast = 
+CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)
+
+VAR D365_CopilotForecast = [AI Builder Forecast] + [AI Power Virtual Agents Forecast] + [AI Sales Copilot Forecast] + [AI Service Copilot Forecast]
+
+VAR AI_TotalForecast = [AI Copilot AI Forecast] + [AI Azure AI FRA Forecast]
+
+RETURN
+
+IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA Forecast],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI Forecast],
+            AI_TotalForecast  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", AI_InfraForecast,
+                selectedCategory3 = ""Azure AI Services"", Azure_AIServicesForecast,
+                selectedCategory3 = ""Azure Open AI"", Azure_OpenAIForecast,
+                selectedCategory3 = ""M365 Copilot"", M365_CopilotForecast,
+                selectedCategory3 = ""Copilot for Security"", Security_CopilotForecast,
+                selectedCategory3 = ""GitHub Copilot"", GitHub_CopilotBilledForecast,
+                selectedCategory3 = ""D365 Copilot"", D365_CopilotForecast,
+                AI_TotalForecast  // Default if no match for Category3
+            ),
+        AI_TotalForecast
+    )
+)",No,No,No
+factouiapfinancials,AI Azure AI FRA Forecast,Undocumented or unclear calculation,Medium,No,No,Double,83,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Infra Forecast] + [AI Azure AI Services Forecast] + [AI Azure Open AI Forecast],No,No,No
+factouiapfinancials,AI Azure AI Services Forecast,Undocumented or unclear calculation,Medium,No,No,Double,137,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Azure Open AI Forecast,Undocumented or unclear calculation,Medium,No,No,Double,129,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    FILTER ( dimstrategicpillar, [StrategicPillar] = ""Azure OpenAI"" )
+)",No,No,No
+factouiapfinancials,AI Builder Forecast,Undocumented or unclear calculation,Medium,No,No,Double,134,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""AI Builder"" )
+)",No,No,No
+factouiapfinancials,AI Copilot AI Forecast,Undocumented or unclear calculation,Medium,No,No,Double,128,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI M365 Copilot Forecast] + [AI Security Copilot Forecast] + [AI GitHub Copilot (Billed) Forecast] + [AI D365 Copilot Forecast],No,No,No
+factouiapfinancials,AI D365 Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,120,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Builder Forecast] + [AI Power Virtual Agents Forecast] + [AI Sales Copilot Forecast] + [AI Service Copilot Forecast],No,No,No
+factouiapfinancials,AI GitHub Copilot - Azure Forecast,Undocumented or unclear calculation,Medium,No,No,Double,145,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot - Azure"" )
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot (Billed) Forecast,Undocumented or unclear calculation,Medium,No,No,Double,134,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,137,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Infra Forecast,Undocumented or unclear calculation,Medium,No,No,Double,128,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrforecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)",No,No,No
+factouiapfinancials,AI M365 Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,136,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Other AI Services Forecast,Undocumented or unclear calculation,Medium,No,No,Double,137,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[acrForecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Other AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Power Virtual Agents Forecast,Undocumented or unclear calculation,Medium,No,No,Double,144,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Power Virtual Agents"" )
+)",No,No,No
+factouiapfinancials,AI Sales Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,137,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add currency format string (e.g., '$#,##0'); Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Sales Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Security Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,140,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)",No,No,No
+factouiapfinancials,AI Service Copilot Forecast,Undocumented or unclear calculation,Medium,No,No,Double,139,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[fraForecast] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Service Copilot"" )
+)",No,No,No
+factouiapfinancials,Last Closed Month,Complex multi-step calculation,High,No,No,String,256,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR mid = CALCULATE (
+    MAX('dimfiscalmonth'[fiscalmonthid]),
+    'dimfiscalmonth'[isQTD] = 1
+)
+VAR MaxMonth = CALCULATE (
+    SELECTEDVALUE(dimfiscalmonth[fiscalmonthname]),
+    dimfiscalmonth[fiscalmonthid] = mid
+)
+RETURN FORMAT(MaxMonth, ""MMMM, YYYY"")",No,No,No
+factouiapfinancials,Seperator,Undocumented or unclear calculation,Low,No,Yes,Int64,7,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",BLANK(),No,No,No
+factouiapfinancials,Budget Attainment QTD,Ratio or percentage calculation,High,No,No,Double,196,No,0.3,0.3,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add percentage format string (e.g., '0.00%'); Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","var budget_qtd = CALCULATE([Budget],KEEPFILTERS(dimfiscalmonth[isQTD] = 1))
+RETURN
+IF( ISBLANK(budget_qtd)|| ISBLANK([Actual]) || budget_qtd = 0, BLANK(), DIVIDE([Actual QTD], budget_qtd,BLANK()))",No,No,No
+factouiapfinancials,Budget Attainment YTD,Ratio or percentage calculation,High,No,No,Double,196,No,0.3,0.3,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add percentage format string (e.g., '0.00%'); Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","var budget_ytd = CALCULATE([Budget],KEEPFILTERS(dimfiscalmonth[isytd] = 1))
+RETURN
+IF( ISBLANK(budget_ytd)|| ISBLANK([Actual]) || budget_ytd = 0, BLANK(), DIVIDE([Actual YTD], budget_ytd,BLANK()))",No,No,No
+factouiapfinancials,Forecast Attainment QTD,Ratio or percentage calculation,High,No,No,Double,210,No,0.3,0.3,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add percentage format string (e.g., '0.00%'); Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","var forecast_qtd = CALCULATE([Forecast],KEEPFILTERS(dimfiscalmonth[isQTD] = 1))
+RETURN
+IF( ISBLANK(forecast_qtd)|| ISBLANK([Actual QTD]) || forecast_qtd = 0, BLANK(), DIVIDE([Actual QTD], forecast_qtd,BLANK()))",No,No,No
+factouiapfinancials,Forecast Attainment YTD,Ratio or percentage calculation,High,No,No,Double,210,No,0.3,0.3,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add percentage format string (e.g., '0.00%'); Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","var forecast_ytd = CALCULATE([Forecast],KEEPFILTERS(dimfiscalmonth[isytd] = 1))
+RETURN
+IF( ISBLANK(forecast_ytd)|| ISBLANK([Actual YTD]) || forecast_ytd = 0, BLANK(), DIVIDE([Actual YTD], forecast_ytd,BLANK()))",No,No,No
+factouiapfinancials,YoY Base,Ratio or percentage calculation,High,No,No,Double,183,No,0.3,0.3,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add percentage format string (e.g., '0.00%'); Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [Actual]) || ISBLANK ( [Actual PY] ) || [Actual PY] = 0,
+        BLANK (),
+        DIVIDE(
+            [Actual],
+            [Actual PY]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI Total Actual,Undocumented or unclear calculation,Low,No,No,Double,49,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Copilot AI Actual] + [AI Azure AI FRA Actual],No,No,No
+factouiapfinancials,AI Total Budget,Undocumented or unclear calculation,Low,No,No,Double,49,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Copilot AI Budget] + [AI Azure AI FRA Budget],No,No,No
+factouiapfinancials,AI Total Forecast,Undocumented or unclear calculation,Medium,No,No,Double,53,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Copilot AI Forecast] + [AI Azure AI FRA Forecast],No,No,No
+factouiapfinancials,AI Total VTB,Undocumented or unclear calculation,Low,No,No,Double,37,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Total Actual] - [AI Total Budget],No,No,No
+factouiapfinancials,AI Total VTF,Undocumented or unclear calculation,Low,No,No,Double,39,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Total Actual] - [AI Total Forecast],No,No,No
+factouiapfinancials,AI total FCST,Ratio or percentage calculation,High,No,Yes,Double,430,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR ForecastCQ =
+CALCULATE (
+    [AI Total Forecast],
+    KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+)
+
+VAR ActualPY_CQ =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCQ ) || ISBLANK ( ActualPY_CQ ) || ActualPY_CQ = 0 || ForecastCQ = 0,
+        BLANK (),
+        DIVIDE(
+            ForecastCQ,
+            ActualPY_CQ 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Landing Page Actual Combined,Complex multi-step calculation,High,No,Yes,Double,2132,No,0.6,0.4,0.5,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Follow Power BI best practices for measure development,"VAR FRATotal = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            NOT(ISBLANK(dimsolutionareacustomhierarchy[solutionarea]))
+        )
+    )
+
+VAR MWSecurity = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea] IN {""MW & Security Billed"",""Security ACR""}
+        ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionareacustomgroup1] <> ""Devices""
+        )
+    )
+    
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea] = ""Infra""
+        )
+    )
+
+VAR DigitalAppInnovation = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea]  = ""Digital & App Innovation""
+        )
+    )
+
+VAR DataAI = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea]  = ""Data & AI""
+        )
+    )
+
+VAR BusinessApplications = CALCULATE (
+        SUM ( 'factouiapfinancials'[fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea] = ""Business Applications""
+        )
+    )
+
+VAR ACR = CALCULATE (
+        SUM('factouiapfinancials'[acractuals]),
+        KEEPFILTERS (
+            dimacradjustmenttype[ACRAdjustmentType] = ""N/A""
+        )
+    )
+
+VAR Security =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[securityfra] ),
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE(dimmemocustomhierarchy[Category2]),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAppInnovation,
+        ""Data & AI"", DataAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK()
+    )",No,No,No
+factouiapfinancials,AI Total Actual PY,Time intelligence calculation,High,No,No,Double,174,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[AI Total PY Actual]
+//  CALCULATE (
+//         [AI Total Actual],
+//         SAMEPERIODLASTYEAR ( 'dimfiscalmonth'[monthstartdate] ),
+//         ALL(dimfiscalmonth)
+//     )",No,No,No
+factouiapfinancials,AI total BDGT,Ratio or percentage calculation,High,No,Yes,Double,406,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR BudgetCY =
+CALCULATE (
+    [AI Total Actual],
+    KEEPFILTERS( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+VAR ActualPY =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( BudgetCY) || ISBLANK ( ActualPY ) || ActualPY = 0 || BudgetCY = 0,
+        BLANK (),
+        DIVIDE(
+            BudgetCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total Q-1 Growth,Ratio or percentage calculation,High,No,Yes,Double,484,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ForecastCY =
+CALCULATE (
+    [AI Total Forecast],
+    KEEPFILTERS( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+)
+
+VAR ActualPY =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCY) || ISBLANK ( ActualPY ),
+        BLANK (),
+        DIVIDE(
+            ForecastCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total Q-2 Growth,Ratio or percentage calculation,High,No,Yes,Double,484,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ForecastCY =
+CALCULATE (
+    [AI Total Forecast],
+    KEEPFILTERS( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+)
+
+VAR ActualPY =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCY) || ISBLANK ( ActualPY ),
+        BLANK (),
+        DIVIDE(
+            ForecastCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total Q-3 Growth,Ratio or percentage calculation,High,No,Yes,Double,484,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ForecastCY =
+CALCULATE (
+    [AI Total Forecast],
+    KEEPFILTERS( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+)
+
+VAR ActualPY =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCY) || ISBLANK ( ActualPY ),
+        BLANK (),
+        DIVIDE(
+            ForecastCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total Q-4 Growth,Ratio or percentage calculation,High,No,Yes,Double,484,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ForecastCY =
+CALCULATE (
+    [AI Total Forecast],
+    KEEPFILTERS( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+)
+
+VAR ActualPY =
+CALCULATE (
+    [AI Total Actual PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( ForecastCY) || ISBLANK ( ActualPY ),
+        BLANK (),
+        DIVIDE(
+            ForecastCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total YOY QTD,Ratio or percentage calculation,High,No,Yes,Double,247,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [AI total Actual QTD]) || ISBLANK ( [AI total Actual PY QTD] ) || [AI total Actual PY QTD] = 0,
+        BLANK (),
+        DIVIDE(
+           [AI total Actual QTD],
+            [AI total Actual PY QTD]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total Actual PY YTD,Undocumented or unclear calculation,Medium,No,No,Double,99,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total Actual PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+    )",No,No,No
+factouiapfinancials,AI total Actual PY QTD,Undocumented or unclear calculation,Medium,No,No,Double,99,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total Actual PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+    )",No,No,No
+factouiapfinancials,AI total Actual QTD,Undocumented or unclear calculation,Medium,No,No,Double,96,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total Actual],
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+    )",No,No,No
+factouiapfinancials,AI total Actual YTD,Undocumented or unclear calculation,Medium,No,No,Double,96,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total Actual],
+        KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+    )",No,No,No
+factouiapfinancials,AI total YOY YTD,Ratio or percentage calculation,High,No,Yes,Double,247,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [AI total Actual YTD]) || ISBLANK ( [AI total Actual PY YTD] ) || [AI total Actual PY YTD] = 0,
+        BLANK (),
+        DIVIDE(
+           [AI total Actual YTD],
+            [AI total Actual PY YTD]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,AI total VTB QTD,Undocumented or unclear calculation,Medium,No,No,Double,93,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total VTB],
+        KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+    )",No,No,No
+factouiapfinancials,AI total VTB YTD,Undocumented or unclear calculation,Medium,No,No,Double,93,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [AI Total VTB],
+        KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+    )",No,No,No
+factouiapfinancials,Information,Undocumented or unclear calculation,Low,No,No,String,3,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","""i""",No,No,No
+factouiapfinancials,MACC Budget,"Simple aggregation (SUM, COUNT, etc.)",Low,No,No,Double,35,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",sum(factmaccfinancials[maccbudget]),No,No,No
+factouiapfinancials,MACC Forecast,"Simple aggregation (SUM, COUNT, etc.)",Low,No,No,Double,37,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",sum(factmaccfinancials[maccforecast]),No,No,No
+factouiapfinancials,Landing Page Budget YTD Combined,Complex multi-step calculation,High,No,No,Double,3841,No,0.4,0.15,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR FRATotal = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy[solutionarea] <> BLANK() ),
+        KEEPFILTERS ( NOT(dimsolutionareacustomhierarchy[solutionarea] IN {""Nuance Healthcare""})),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR MWSecurity = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        KEEPFILTERS( 
+            dimsolutionareacustomhierarchy[solutionarea] IN {""MW & Security Billed"",""Security ACR""}
+        ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionareacustomgroup1] <> ""Devices""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+    
+VAR Infrastructure =
+    CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Infra""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DigitalAppInnovation = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Digital & App Innovation""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR DataAI = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Data & AI""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR BusinessApplications = CALCULATE (
+        SUM ( 'factouiapfinancials'[frabudget] ),
+        FILTER (
+            dimsolutionareacustomhierarchy,
+            [solutionarea] = ""Business Applications""
+        ),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR ACR = CALCULATE (
+        SUM('factouiapfinancials'[acrbudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] )
+    )
+
+VAR Security = CALCULATE (
+        SUM('factouiapfinancials'[frabudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS (
+            (factouiapfinancials[solutionarea] = ""Modern Work & Security"" && factouiapfinancials[dataset] = ""Security"")
+        )
+    )
+    +CALCULATE (
+        SUM('factouiapfinancials'[frabudget]),
+        FILTER ( 'dimfiscalmonth', 'dimfiscalmonth'[isYTD] = 1 ),
+        REMOVEFILTERS ( 'dimsolutionareacustomhierarchy'[dimsolutionareacustomhierarchykey] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[solutionarea] = ""Security ACR""
+        )
+    )
+
+
+RETURN
+    SWITCH (
+        SELECTEDVALUE(dimmemocustomhierarchy[Category2]),
+        ""Total FRA"", FRATotal,
+        ""Digital & App Innovation"", DigitalAppInnovation,
+        ""Data & AI"", DataAI,
+        ""Infrastructure"", Infrastructure,
+        ""MW & Security (excl Devices)"", MWSecurity,
+        ""Business Applications"", BusinessApplications,
+        ""Security FRA (incl. ACR)"", Security,
+        ""ACR"", ACR,
+        BLANK()
+    )",No,No,No
+factouiapfinancials,RelativeQuarterId,Undocumented or unclear calculation,Medium,No,Yes,Int64,109,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SELECTEDVALUE ( dimfiscalmonth[fiscalquarterid] ),
+    dimfiscalmonth[relativemonth] = ""CM""
+)",No,No,No
+factouiapfinancials,# Memo PY Actual,Complex multi-step calculation,High,No,No,Double,1488,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR selected_measure =
+    SELECTEDVALUE ( dimmemocustomhierarchy[sortordercategory2] )
+
+VAR _TotalACR = CALCULATE (
+        SUM ( factouiapfinancials[py_fra] ),
+        KEEPFILTERS ( dimsolutionareacustomhierarchy [type] = ""ACR (excl. DC/PRACR)"" )
+    )
+
+VAR _SecurityBilledPlusACR = CALCULATE (
+        SUM ( factouiapfinancials[py_fra] ),
+        KEEPFILTERS (
+            'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" ||
+            'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR""
+        )
+    )
+
+VAR _AIFRA = [AI FRA PY Actual]
+
+VAR _MACC = SUM (factmaccfinancials[maccactuals])
+
+VAR _CCCV = CALCULATE (
+        SUM ( 'factouiapfinancials'[py_fra] ),
+        KEEPFILTERS ( 'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue"" )
+    )
+
+VAR _MemoCommercialCloud = CALCULATE (
+        SUM ( factouiapfinancials[py_fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+        )
+    )
+
+VAR _MemoCommercialOnPrem = CALCULATE (
+        SUM ( factouiapfinancials[py_fra] ),
+        KEEPFILTERS (
+            dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+        )
+    )
+
+RETURN
+    SWITCH (
+        selected_measure,
+        1, _TotalACR,
+        2, _SecurityBilledPlusACR,
+        3, _AIFRA,
+        4, _MACC,
+        5, _CCCV,
+        6, _MemoCommercialCloud,
+        7, _MemoCommercialOnPrem,
+        BLANK ()
+    )",No,No,No
+factouiapfinancials,Total ACR PY Actual,Undocumented or unclear calculation,High,No,No,Double,150,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM (
+        factouiapfinancials[py_fra]),
+        KEEPFILTERS(dimsolutionareacustomhierarchy[type]  = ""ACR (excl. DC/PRACR)""
+    )
+)",No,No,No
+factouiapfinancials,Security (billed + ACR) PY Actual,Complex multi-step calculation,High,No,No,Double,211,No,0.2,0.25,0.23,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE(sum(factouiapfinancials[py_fra]),
+KEEPFILTERS( 'dimsolutionareacustomhierarchy'[solutionareacustomgroup1] = ""Security Cloud Billed"" || 'dimsolutionareacustomhierarchy'[solutionarea] = ""Security ACR"")
+)",No,No,No
+factouiapfinancials,Memo Commercial Cloud PY Actual,Undocumented or unclear calculation,High,No,No,Double,191,No,0.4,0.25,0.33,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[py_fra]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] IN {""Biz Apps Cloud"",""ACR (excl. DC/PRACR)"" ,""MW&S Cloud (excl. ACR)""}
+    )
+)",No,No,No
+factouiapfinancials,CCCV PY Actual,Undocumented or unclear calculation,High,No,No,Double,151,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ('factouiapfinancials'[py_fra]),
+    KEEPFILTERS( (
+       'factouiapfinancials'[SourceSystemIdentifier] = ""DeliveryValue""
+    )
+))",No,No,No
+factouiapfinancials,MACC PY Actual,Undocumented or unclear calculation,Low,No,No,Double,37,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM (factmaccfinancials[maccactuals]),No,No,No
+factouiapfinancials,Memo Commercial On-Prem PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,138,No,0.3,0.25,0.28,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM(factouiapfinancials[py_fra]),
+    KEEPFILTERS (
+        dimsolutionareacustomhierarchy[type] = ""Total On-Prem""
+    )
+)",No,No,No
+factouiapfinancials,AI FRA PY Actual,Undocumented or unclear calculation,Low,No,No,Double,20,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Total PY Actual],No,No,No
+factouiapfinancials,AI Azure AI FRA PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,86,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Infra PY Actual] + [AI Azure AI Services PY Actual] + [AI Azure Open AI PY Actual],No,No,No
+factouiapfinancials,AI Azure AI Services PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,139,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)",No,No,No
+factouiapfinancials,AI Azure Open AI PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,134,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)",No,No,No
+factouiapfinancials,AI Builder PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,129,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""AI Builder"" )
+)",No,No,No
+factouiapfinancials,AI Copilot AI PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI M365 Copilot PY Actual] + [AI Security Copilot PY Actual] + [AI GitHub Copilot (Billed) PY Actual] + [AI D365 Copilot PY Actual],No,No,No
+factouiapfinancials,AI D365 Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,124,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Builder PY Actual] + [AI Power Virtual Agents PY Actual] + [AI Sales Copilot PY Actual] + [AI Service Copilot PY Actual],No,No,No
+factouiapfinancials,AI GitHub Copilot (Billed) PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,129,No,0.2,0.2,0.2,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)",No,No,No
+factouiapfinancials,AI GitHub Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[productfamilyname] = ""GitHub Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Infra PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,130,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)",No,No,No
+factouiapfinancials,AI M365 Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,131,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Other AI Services PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,81,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Azure AI FRA PY Actual] - [AI Infra PY Actual] - [AI Azure Open AI PY Actual],No,No,No
+factouiapfinancials,AI Power Virtual Agents PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,139,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Power Virtual Agents"" )
+)",No,No,No
+factouiapfinancials,AI Sales Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,132,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add currency format string (e.g., '$#,##0'); Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Sales Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Security Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,135,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)",No,No,No
+factouiapfinancials,AI Service Copilot PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,134,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[revsumcategoryname] = ""Service Copilot"" )
+)",No,No,No
+factouiapfinancials,AI Total PY Actual,Undocumented or unclear calculation,Medium,No,No,Double,55,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",[AI Copilot AI PY Actual] + [AI Azure AI FRA PY Actual],No,No,No
+factouiapfinancials,# AI PY Actual Combined,Complex multi-step calculation,High,No,No,Double,2525,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR Infra_PYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)
+
+VAR AI_ServicesPYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)
+
+VAR OpenAI_PYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)
+
+VAR M365Copilot_PYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)
+
+VAR SecurityCopilot_PYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)
+
+VAR GitHubCopilot_BilledPYActual = CALCULATE (
+    SUM ( factouiapfinancials[py_fra] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)
+
+VAR D365Copilot_PYActual = [AI Builder PY Actual] + [AI Power Virtual Agents PY Actual] + [AI Sales Copilot PY Actual] + [AI Service Copilot PY Actual]
+
+VAR AITotal_PYActual = [AI Copilot AI PY Actual] + [AI Azure AI FRA PY Actual]
+
+RETURN
+IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA PY Actual],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI PY Actual],
+            AITotal_PYActual  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", Infra_PYActual,
+                selectedCategory3 = ""Azure AI Services"", AI_ServicesPYActual,
+                selectedCategory3 = ""Azure Open AI"", OpenAI_PYActual,
+                selectedCategory3 = ""M365 Copilot"", M365Copilot_PYActual,
+                selectedCategory3 = ""Copilot for Security"", SecurityCopilot_PYActual,
+                selectedCategory3 = ""GitHub Copilot"", GitHubCopilot_BilledPYActual,
+                selectedCategory3 = ""D365 Copilot"", D365Copilot_PYActual,
+                AITotal_PYActual  // Default if no match for Category3
+            ),
+       AITotal_PYActual
+    )
+)",No,No,No
+factouiapfinancials,Refresh Icon,Undocumented or unclear calculation,Low,No,No,String,3,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","""🕒""",No,No,No
+factouiapfinancials,AI total VTF QTD,Undocumented or unclear calculation,Medium,No,No,Double,81,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+    [AI Total VTF],
+    KEEPFILTERS ( 'dimfiscalmonth'[isQTD] = 1 )
+)",No,No,No
+factouiapfinancials,# AI Actual Combined1,Complex multi-step calculation,High,No,No,Double,1250,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory2])
+    RETURN
+        SWITCH (
+            TRUE(),
+            selectedCategory2 = 16, [AI Azure AI FRA Actual],
+            selectedCategory2 = 17, [AI Copilot AI Actual],
+            [AI Total Actual]  // Default if no match for Category2
+        )
+    ,
+    IF (
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory3])
+        RETURN
+            SWITCH (
+                TRUE(),
+                selectedCategory3 = 1, [AI Infra Actual],
+                selectedCategory3 = 2, [AI Azure AI Services Actual],
+                selectedCategory3 = 3, [AI Azure Open AI Actual],
+                selectedCategory3 = 4, [AI M365 Copilot Actual],
+                selectedCategory3 = 5, [AI Security Copilot Actual],
+                selectedCategory3 = 6, [AI GitHub Copilot (Billed) Actual],
+                selectedCategory3 = 7, [AI D365 Copilot Actual],
+                [AI Total Actual]  // Default if no match for Category3
+            ),
+        [AI Total Actual]
+    )
+)",No,No,No
+factouiapfinancials,# AI Budget Combined1,Complex multi-step calculation,High,No,No,Double,1353,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA Budget],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI Budget],
+            [AI Total Actual]  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", [AI Infra Budget],
+                selectedCategory3 = ""Azure AI Services"", [AI Azure AI Services Budget],
+                selectedCategory3 = ""Azure Open AI"", [AI Azure Open AI Budget],
+                selectedCategory3 = ""M365 Copilot"", [AI M365 Copilot Budget],
+                selectedCategory3 = ""Copilot for Security"", [AI Security Copilot Budget],
+                selectedCategory3 = ""GitHub Copilot"", [AI GitHub Copilot (Billed) Budget],
+                selectedCategory3 = ""D365 Copilot"", [AI D365 Copilot Budget],
+                [AI Total Actual]  // Default if no match for Category3
+            ),
+        [AI Total Actual]
+    )
+)",No,No,No
+factouiapfinancials,# AI Forecast Combined1,Complex multi-step calculation,High,No,No,Double,1371,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA Forecast],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI Forecast],
+            [AI Total Actual]  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", [AI Infra Forecast],
+                selectedCategory3 = ""Azure AI Services"", [AI Azure AI Services Forecast],
+                selectedCategory3 = ""Azure Open AI"", [AI Azure Open AI Forecast],
+                selectedCategory3 = ""M365 Copilot"", [AI M365 Copilot Forecast],
+                selectedCategory3 = ""Copilot for Security"", [AI Security Copilot Forecast],
+                selectedCategory3 = ""GitHub Copilot"", [AI GitHub Copilot (Billed) Forecast],
+                selectedCategory3 = ""D365 Copilot"", [AI D365 Copilot Forecast],
+                [AI Total Actual]  // Default if no match for Category3
+            ),
+        [AI Total Actual]
+    )
+)",No,No,No
+factouiapfinancials,# AI PY Actual Combined1,Complex multi-step calculation,High,No,No,Double,1389,No,0.1,0.1,0.1,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF(
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[Category2])
+    RETURN
+        SWITCH(
+            TRUE(),
+            selectedCategory2 = ""Azure AI FRA"", [AI Azure AI FRA PY Actual],
+            selectedCategory2 = ""Copilot AI"", [AI Copilot AI PY Actual],
+            [AI Total PY Actual]  // Default if no match for Category2
+        )
+    ,
+    IF(
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[Category3])
+        RETURN
+            SWITCH(
+                TRUE(),
+                selectedCategory3 = ""AI Infra"", [AI Infra PY Actual],
+                selectedCategory3 = ""Azure AI Services"", [AI Azure AI Services PY Actual],
+                selectedCategory3 = ""Azure Open AI"", [AI Azure Open AI PY Actual],
+                selectedCategory3 = ""M365 Copilot"", [AI M365 Copilot PY Actual],
+                selectedCategory3 = ""Copilot for Security"", [AI Security Copilot PY Actual],
+                selectedCategory3 = ""GitHub Copilot"", [AI GitHub Copilot (Billed) PY Actual],
+                selectedCategory3 = ""D365 Copilot"", [AI D365 Copilot PY Actual],
+                [AI Total PY Actual]  // Default if no match for Category3
+            ),
+        [AI Total PY Actual]
+    )
+)",No,No,No
+factouiapfinancials,Actual KSA,"Simple aggregation (SUM, COUNT, etc.)",Low,No,No,Double,31,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM('factouiapfinancials'[fra]),No,No,No
+factouiapfinancials,Actual Memo,Complex multi-step calculation,High,No,No,Double,175,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# Memo Actual]
+// VAR IsMemo =
+//    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsMemo, [# Memo Actual], BLANK())",No,No,No
+factouiapfinancials,Actual AI,Complex multi-step calculation,High,No,No,Double,178,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# AI Actual Combined]
+// VAR IsAI =
+//     IF(SELECTEDVALUE(dimmemocustomhierarchy[Category1]) = ""AI"", TRUE (), FALSE ())
+// RETURN
+//  IF(IsAI, [# AI Actual Combined], BLANK())",No,No,No
+factouiapfinancials,Actual KSA QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,112,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual KSA],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual AI QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,111,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual AI],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual Memo QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,113,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual Memo],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Budget KSA,Undocumented or unclear calculation,Low,No,No,Double,39,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM ( 'factouiapfinancials'[frabudget]),No,No,No
+factouiapfinancials,Budget Memo,Complex multi-step calculation,High,No,No,Double,175,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# Memo Budget]
+// VAR IsMemo =
+//    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsMemo, [# Memo Budget], BLANK())",No,No,No
+factouiapfinancials,Budget AI,Complex multi-step calculation,High,No,No,Double,183,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# AI Budget Combined]
+// VAR IsAI =
+//    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsAI, [# AI Budget Combined], BLANK())",No,No,No
+factouiapfinancials,Var to Budget KSA,Calculated measure with business logic,Medium,No,No,Double,109,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Budget KSA] )|| ISBLANK([Actual KSA]) || [Budget KSA] = 0, BLANK(), [Actual KSA] - [Budget KSA])",No,No,No
+factouiapfinancials,Var to Budget AI,Calculated measure with business logic,Medium,No,No,Double,104,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Budget AI] )|| ISBLANK([Actual AI]) || [Budget AI] = 0, BLANK(), [Actual AI] - [Budget AI])",No,No,No
+factouiapfinancials,Var to Budget Memo,Calculated measure with business logic,Medium,No,No,Double,114,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Budget Memo] )|| ISBLANK([Actual Memo]) || [Budget Memo] = 0, BLANK(), [Actual Memo] - [Budget Memo])",No,No,No
+factouiapfinancials,Var to Budget KSA QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,119,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget KSA],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget AI QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,118,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget AI],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget Memo QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,120,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget Memo],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Forecast KSA,"Simple aggregation (SUM, COUNT, etc.)",Low,No,No,Double,41,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM( 'factouiapfinancials'[fraforecast] ),No,No,No
+factouiapfinancials,Forecast AI,Complex multi-step calculation,High,No,No,Double,181,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# AI Forecast Combined]
+// VAR IsAI = IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsAI, [# AI Forecast Combined], BLANK())",No,No,No
+factouiapfinancials,Forecast Memo,Complex multi-step calculation,High,No,No,Double,173,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# Memo Forecast]
+// VAR IsMemo = IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsMemo, [# Memo Forecast], BLANK())",No,No,No
+factouiapfinancials,Var to Forecast KSA,Calculated measure with business logic,Medium,No,No,Double,115,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Forecast KSA] )|| ISBLANK([Actual KSA]) || [Forecast KSA] = 0, BLANK(), [Actual KSA] - [Forecast KSA])",No,No,No
+factouiapfinancials,Var to Forecast AI,Calculated measure with business logic,Medium,No,No,Double,110,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Forecast AI] )|| ISBLANK([Actual AI]) || [Forecast AI] = 0, BLANK(), [Actual AI] - [Forecast AI])",No,No,No
+factouiapfinancials,Var to Forecast Memo,Calculated measure with business logic,Medium,No,No,Double,120,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF( ISBLANK([Forecast Memo] )|| ISBLANK([Actual Memo]) || [Forecast Memo] = 0, BLANK(), [Actual Memo] - [Forecast Memo])",No,No,No
+factouiapfinancials,Var to Forecast KSA QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,121,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Forecast KSA],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Forecast AI QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,120,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Forecast AI],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Forecast Memo QTD,Undocumented or unclear calculation,Medium,No,Yes,Double,122,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Forecast Memo],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isQTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual KSA YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,112,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual KSA],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual AI YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,111,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual AI],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual Memo YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,113,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Actual Memo],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget KSA YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,119,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget KSA],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget AI YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,118,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget AI],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Var to Budget Memo YTD,Undocumented or unclear calculation,Medium,No,Yes,Double,120,No,0.6,0.45,0.52,🔴 Multiple issues,Critical,Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Follow Power BI best practices for measure development,"CALCULATE (
+    [Var to Budget Memo],
+    FILTER (
+        'dimfiscalmonth',
+        'dimfiscalmonth'[isYTD] = 1
+    )
+)",No,No,No
+factouiapfinancials,Actual AI PY,Complex multi-step calculation,High,No,No,Double,190,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","[# AI PY Actual Combined]
+// VAR IsAI =
+//     IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""AI"", TRUE (), FALSE () )
+// RETURN
+//  IF(IsAI, [# AI PY Actual Combined], BLANK())",No,No,No
+factouiapfinancials,Actual KSA PY,"Simple aggregation (SUM, COUNT, etc.)",Low,No,No,Double,34,No,0.5,0.25,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development",SUM('factouiapfinancials'[py_fra]),No,No,No
+factouiapfinancials,Actual QTD PY AI,Undocumented or unclear calculation,Medium,No,No,Double,88,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS(dimfiscalmonth[isQTD] = 1)
+    )",No,No,No
+factouiapfinancials,Actual Memo PY,Complex multi-step calculation,High,No,No,Double,151,No,0.3,0.2,0.25,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR IsMemo =
+    IF ( SELECTEDVALUE ( dimmemocustomhierarchy[Category1] ) = ""Memo"", TRUE (), FALSE () )
+RETURN 
+IF(IsMemo, [# Memo PY Actual], BLANK())",No,No,No
+factouiapfinancials,Actual QTD PY KSA,Undocumented or unclear calculation,Medium,No,No,Double,89,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS(dimfiscalmonth[isQTD] = 1)
+    )",No,No,No
+factouiapfinancials,Actual QTD PY Memo,Undocumented or unclear calculation,Medium,No,No,Double,90,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS(dimfiscalmonth[isQTD] = 1)
+    )",No,No,No
+factouiapfinancials,YoY QTD KSA,Undocumented or unclear calculation,High,No,Yes,Double,196,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+    ISBLANK ( [Actual KSA QTD]) || ISBLANK ( [Actual QTD PY KSA] ) || [Actual QTD PY KSA] = 0,
+    BLANK (),
+    DIVIDE (
+        [Actual KSA QTD],
+        [Actual QTD PY KSA]
+    ) - 1
+)",No,No,No
+factouiapfinancials,YoY QTD AI,Ratio or percentage calculation,High,No,Yes,Double,225,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+
+        ISBLANK ( [Actual AI QTD]) || ISBLANK ( [Actual QTD PY AI] ) || [Actual QTD PY AI] = 0,
+
+        BLANK (),
+
+        DIVIDE(
+
+            [Actual AI QTD],
+
+            [Actual QTD PY AI]
+
+        ) - 1
+
+    )",No,No,No
+factouiapfinancials,YoY QTD Memo,Ratio or percentage calculation,High,No,Yes,Double,235,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+
+        ISBLANK ( [Actual Memo QTD]) || ISBLANK ( [Actual QTD PY Memo] ) || [Actual QTD PY Memo] = 0,
+
+        BLANK (),
+
+        DIVIDE(
+
+            [Actual Memo QTD],
+
+            [Actual QTD PY Memo]
+
+        ) - 1
+
+    )",No,No,No
+factouiapfinancials,Actual YTD KSA PY,Undocumented or unclear calculation,Medium,No,No,Double,89,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual KSA PY],
+        KEEPFILTERS(dimfiscalmonth[isYTD] = 1)
+    )",No,No,No
+factouiapfinancials,Actual YTD AI PY,Undocumented or unclear calculation,Medium,No,No,Double,88,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS(dimfiscalmonth[isYTD] = 1)
+    )",No,No,No
+factouiapfinancials,Actual YTD Memo PY,Undocumented or unclear calculation,Medium,No,No,Double,90,No,0.4,0.2,0.3,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS(dimfiscalmonth[isYTD] = 1)
+    )",No,No,No
+factouiapfinancials,YoY YTD KSA,Undocumented or unclear calculation,High,No,Yes,Double,196,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Review and improve calculation logic for clarity; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+    ISBLANK ( [Actual KSA YTD]) || ISBLANK ( [Actual YTD KSA PY] ) || [Actual YTD KSA PY] = 0,
+    BLANK (),
+    DIVIDE (
+        [Actual KSA YTD],
+        [Actual YTD KSA PY]
+    ) - 1
+)",No,No,No
+factouiapfinancials,YoY YTD AI,Ratio or percentage calculation,High,No,Yes,Double,218,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [Actual AI YTD]) || ISBLANK ( [Actual YTD AI PY] ) || [Actual YTD AI PY] = 0,
+        BLANK (),
+        DIVIDE(
+            [Actual AI YTD],
+            [Actual YTD AI PY]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,YoY YTD Memo,Ratio or percentage calculation,High,No,Yes,Double,228,No,0.5,0.55,0.52,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","IF (    
+        ISBLANK ( [Actual Memo YTD]) || ISBLANK ( [Actual YTD Memo PY] ) || [Actual YTD Memo PY] = 0,
+        BLANK (),
+        DIVIDE(
+            [Actual Memo YTD],
+            [Actual YTD Memo PY]
+        ) - 1
+    )",No,No,No
+factouiapfinancials,FCST KSA,Ratio or percentage calculation,High,No,Yes,Double,322,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR ForecastCQ =
+CALCULATE (
+    [Forecast KSA],
+    'dimfiscalmonth'[isqtd] = 1
+)
+
+RETURN
+    IF (
+        ISBLANK ( ForecastCQ ) || ISBLANK ( [Actual QTD PY KSA] ) || ForecastCQ = 0 || [Actual QTD PY KSA] = 0,
+        BLANK (),
+        DIVIDE(
+            ForecastCQ,
+            [Actual QTD PY KSA] 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,BDGT KSA,Complex multi-step calculation,High,No,Yes,Double,396,No,0.5,0.35,0.42,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR BudgetCY =
+CALCULATE (
+    [Budget KSA],
+    KEEPFILTERS('dimfiscalmonth'[isYTD] = 1)
+)
+
+VAR ActualPY =
+CALCULATE (
+    [Actual KSA PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( BudgetCY ) || ISBLANK ( ActualPY ) || ActualPY = 0 || BudgetCY = 0,
+        BLANK (),
+        DIVIDE (
+            BudgetCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-1 Growth AI,Ratio or percentage calculation,High,No,Yes,Double,529,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual AI],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY, 0) = 0 || ROUND(ActualCY, 0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-4 Growth AI,Ratio or percentage calculation,High,No,Yes,Double,527,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual AI],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-3 Growth AI,Ratio or percentage calculation,High,No,Yes,Double,527,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual AI],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-2 Growth AI,Ratio or percentage calculation,High,No,Yes,Double,527,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual AI],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual AI PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,FCST AI,Ratio or percentage calculation,High,No,Yes,Double,318,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR ForecastCQ =
+CALCULATE (
+    [Forecast AI],
+    'dimfiscalmonth'[isqtd] = 1
+)
+
+RETURN
+    IF (
+        ISBLANK ( ForecastCQ ) || ISBLANK ( [Actual QTD PY AI] ) || ForecastCQ = 0 || [Actual QTD PY AI] = 0,
+        BLANK (),
+        DIVIDE(
+            ForecastCQ,
+            [Actual QTD PY AI] 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,BDGT AI,Complex multi-step calculation,High,No,Yes,Double,394,No,0.5,0.35,0.42,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Use proper case (Title Case) for measure name; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR BudgetCY =
+CALCULATE (
+    [Budget AI],
+    KEEPFILTERS('dimfiscalmonth'[isYTD] = 1)
+)
+
+VAR ActualPY =
+CALCULATE (
+    [Actual AI PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( BudgetCY ) || ISBLANK ( ActualPY ) || ActualPY = 0 || BudgetCY = 0,
+        BLANK (),
+        DIVIDE (
+            BudgetCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Test,Complex multi-step calculation,High,No,No,Double,2380,No,0.2,0.1,0.15,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Add appropriate format string for better display; Consider breaking down into simpler measures or add detailed comments; Use DIVIDE() function instead of / operator to handle division by zero; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR AI_Infra_Actual = CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""AI Infra"" )
+)
+
+VAR AIAzure_ServicesActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure AI Services"" )
+)
+
+VAR Open_AIActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[acractuals] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Azure OpenAI"" )
+)
+
+VAR M365_CopilotActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimproducthierarchy[commercialworkload] = ""M365 Copilot"" )
+)
+
+VAR Security_CopilotActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( dimstrategicpillar[StrategicPillar] = ""Copilot for Security"" )
+)
+
+VAR GitHubCopilot_BilledActual = 
+CALCULATE (
+    SUM ( factouiapfinancials[fra] ),
+    KEEPFILTERS ( factouiapfinancials[strategicpillar] = ""GitHub Copilot"")
+)
+
+VAR D365_CopilotActual = 
+[AI Builder Actual] + [AI Power Virtual Agents Actual] + [AI Sales Copilot Actual] + [AI Service Copilot Actual]
+
+VAR AI_TotalActual = [AI Copilot AI Actual] + [AI Azure AI FRA Actual]
+
+
+RETURN 
+
+IF (
+    ISINSCOPE(dimmemocustomhierarchy[Category2]) && NOT(ISINSCOPE(dimmemocustomhierarchy[Category3])),
+    VAR selectedCategory2 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory2])
+    RETURN
+        SWITCH (
+            TRUE(),
+            selectedCategory2 = 16, [AI Azure AI FRA Actual],
+            selectedCategory2 = 17, [AI Copilot AI Actual],
+            [AI Total Actual]  // Default if no match for Category2
+        )
+    ,
+    IF (
+        ISINSCOPE(dimmemocustomhierarchy[Category3]),
+        VAR selectedCategory3 = SELECTEDVALUE(dimmemocustomhierarchy[sortordercategory3])
+        RETURN
+            SWITCH (
+                TRUE(),
+                selectedCategory3 = 1, AI_Infra_Actual,
+                selectedCategory3 = 2, AIAzure_ServicesActual,
+                selectedCategory3 = 3, Open_AIActual,
+                selectedCategory3 = 4, M365_CopilotActual,
+                selectedCategory3 = 5, Security_CopilotActual,
+                selectedCategory3 = 6, GitHubCopilot_BilledActual,
+                selectedCategory3 = 7, D365_CopilotActual,
+                [AI Total Budget]  // Default if no match for Category3
+            ),
+        [AI Total Budget] 
+    )
+)",No,No,No
+factouiapfinancials,FCST Memo,Ratio or percentage calculation,High,No,Yes,Double,326,No,0.5,0.45,0.47,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR ForecastCQ =
+CALCULATE (
+    [Forecast Memo],
+    'dimfiscalmonth'[isqtd] = 1
+)
+
+RETURN
+    IF (
+        ISBLANK ( ForecastCQ ) || ISBLANK ( [Actual QTD PY Memo] ) || ForecastCQ = 0 || [Actual QTD PY Memo] = 0,
+        BLANK (),
+        DIVIDE(
+            ForecastCQ,
+            [Actual QTD PY Memo] 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,BDGT Memo,Complex multi-step calculation,High,No,Yes,Double,398,No,0.5,0.35,0.42,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Consider breaking down into simpler measures or add detailed comments; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR BudgetCY =
+CALCULATE (
+    [Budget Memo],
+    KEEPFILTERS('dimfiscalmonth'[isYTD] = 1)
+)
+
+VAR ActualPY =
+CALCULATE (
+    [Actual Memo PY],
+    KEEPFILTERS ( 'dimfiscalmonth'[isYTD] = 1 )
+)
+
+RETURN
+    IF (    
+        ISBLANK ( BudgetCY ) || ISBLANK ( ActualPY ) || ActualPY = 0 || BudgetCY = 0,
+        BLANK (),
+        DIVIDE (
+            BudgetCY,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-4 Growth Memo,Ratio or percentage calculation,High,No,Yes,Double,531,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual Memo],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 4 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-3 Growth Memo,Ratio or percentage calculation,High,No,Yes,Double,531,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual Memo],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 3 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-2 Growth Memo,Ratio or percentage calculation,High,No,Yes,Double,531,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual Memo],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 2 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY,0) = 0 || ROUND(ActualCY,0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No
+factouiapfinancials,Q-1 Growth Memo,Ratio or percentage calculation,High,No,Yes,Double,533,No,0.3,0.45,0.38,🔴 Multiple issues,Critical,"Add a clear description explaining what this measure calculates; Improve overall standardization (naming, description, formatting); Follow Power BI best practices for measure development","VAR _relativeQuarter = [RelativeQuarterId]
+
+VAR ActualCY =
+CALCULATE (
+    [Actual Memo],
+    KEEPFILTERS('dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+)
+
+VAR ActualPY =
+ CALCULATE (
+        [Actual Memo PY],
+        KEEPFILTERS ( 'dimfiscalmonth'[fiscalquarterid] = _relativeQuarter - 1 )
+    )
+
+RETURN
+    IF (    
+        ISBLANK ( ActualCY) || ISBLANK ( ActualPY ) || ROUND(ActualPY, 0) = 0 || ROUND(ActualCY, 0) = 0,
+        BLANK (),
+        DIVIDE(
+            ActualCY ,
+            ActualPY 
+        ) - 1
+    )",No,No,No

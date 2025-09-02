@@ -1,0 +1,12 @@
+{
+    "inputs": [],
+    "servers": {
+        "MCP": {
+            "command": ".venv\\Scripts\\python.exe",
+            "args":[
+                "C:\\MCP-Ai 2\\MCP-Ai\\MCP-Application\\src\\server.py"
+            ],
+            "env": ".env"
+        }
+    }
+}

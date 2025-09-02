@@ -1,0 +1,18 @@
+﻿From Table,From Column,To Table,To Column,Cardinality (Current),Relationship Type (Current),Status (Current),Cross Filter Direction (Current),Is Clearly Specified?,Meets Best Practices?,Recommendation
+factouiapfinancials,strategicpillarkey,dimstrategicpillar,StrategicPillarKey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,subsidiaryid,dimsalesgeographyhierarchy,subsidiaryid,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimsolutionareacustomhierarchykey,dimsolutionareacustomhierarchy,dimsolutionareacustomhierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimproducthierarchykey,dimproducthierarchy,dimproducthierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimacradjustmenttypekey,dimacradjustmenttype,ACRAdjustmentTypeKey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimproducthierarchykey,dimproducthierarchy,dimproducthierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimsalesgeographyhierarchykey,dimsalesgeographyhierarchy,dimsalesgeographyhierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimpricinglevelhierarchykey,dimpricinglevelhierarchy,dimpricinglevelhierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimsegmenthierarchykey,dimsegmenthierarchy,dimsegmenthierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimsegmenthierarchykey,dimsegmenthierarchy,dimsegmenthierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,solutionarea,dimsolutionarea,solutionarea,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,solutionarea,dimsolutionarea,solutionarea,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimfiscalmonthkey,dimfiscalmonth,dimfiscalmonthkey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factmaccfinancials,dimbusinesshierarchykey,dimbusinesshierarchy,dimbusinesshierarchykey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimfieldgeographymappingkey,dimfieldgeographymapping,dimfieldgeographymappingkey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,businessid,dimbusinesshierarchy,businessid,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship
+factouiapfinancials,dimfiscalmonthkey,dimfiscalmonth,dimfiscalmonthkey,Many-to-One,One-to-Many (1:*),Active,Single,Yes,Yes,✅ Properly configured relationship

@@ -1,0 +1,570 @@
+﻿Element Name,Element Type,Parent Table,Naming Score,Quality Level,Status,Issues Found,Improvement Suggestions,Follows Naming Conventions?,Clearly Reflects Purpose?,Needs Immediate Attention?
+dimsolutionareacustomhierarchy,Table,dimsolutionareacustomhierarchy,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimsolutionareacustomhierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+solutionareacustomgroup1,Column,dimsolutionareacustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimsolutionareacustomhierarchykey,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+solutionareacustomgroup2,Column,dimsolutionareacustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+solutionarea,Column,dimsolutionareacustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isacr,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+solutionareacustomgroup3,Column,dimsolutionareacustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+level,Column,dimsolutionareacustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+sortordersolutionarea,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sortordergroup1,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sortordergroup2,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sortordergroup3,Column,dimsolutionareacustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+type,Column,dimsolutionareacustomhierarchy,0.4,Fair,🔶 Several issues to address,Column name not descriptive enough; Inconsistent casing,Use more descriptive column names; Use consistent casing (PascalCase or snake_case),No,Partially,No
+dimpricinglevelhierarchy,Table,dimpricinglevelhierarchy,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimpricinglevelhierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+summarypricinglevelid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+pricinglevelid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+brepflag,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+purchasetypename,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingpricinglevel,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingsummarypricinglevelid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+detailpricinglevelname,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+defaultforbudget,Column,dimpricinglevelhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Use 'Is', 'Has', or 'Can' prefix for boolean columns; Use consistent casing (PascalCase or snake_case)",No,Partially,No
+summarypricinglevelcode,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+businesstype,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+pricinglevelcode,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingsummarypricinglevelname,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+detailpricinglevelcode,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+detailpricinglevelid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+reportingpricinglevelname,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+superusertypename,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+summarypurchasetype,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+detailusertypename,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+pricinglevelname,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingsummarypricinglevelcode,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+modernazplflag,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+usertypename,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+summarypricinglevelname,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimpricinglevelhierarchykey,Column,dimpricinglevelhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+reportingpricinglevelcode,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingpricinglevelid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+pricinglevelhierarchyhkey,Column,dimpricinglevelhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+az_pricinglevel2,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+az_pricinglevel,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+purchasetypeid,Column,dimpricinglevelhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+level,Column,dimpricinglevelhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+factouiapfinancials,Table,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+billedactuals,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimsalesgeographyhierarchykey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+consultingactuals,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+strategicpillarkey,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimsolutionareacustomhierarchykey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+acrbudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sec_scheduledamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimacradjustmenttypekey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+acractuals,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sec_billedrevenue,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+billedbudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+supportbilledbudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sec_billedscheduled,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sec_actualamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+securityfra,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sec_billedbudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+scheduledamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+supportbilledactuals,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+securityfrabudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+billedforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+billedscheduled,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimbusinesshierarchykey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+supportbilledforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+securityfraforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dataset,Column,factouiapfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimproducthierarchykey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+frabudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimsegmenthierarchykey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+macc_actualamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+sec_billedforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+acrforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fraforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+actualamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fra,Column,factouiapfinancials,0.25,Poor,🔴 Major naming issues,Column name not descriptive enough; Inconsistent casing,"Use more descriptive column names; Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,No,Yes
+businessid,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+sourcesystemidentifier,Column,factouiapfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsidiaryid,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimfiscalmonthkey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+forecastversionname,Column,factouiapfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fiscalmonthid,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+strategicpillar,Column,factouiapfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+solutionarea,Column,factouiapfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+py_fra,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+py_macc_actualamount,Column,factouiapfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+py_fraforecast,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+py_frabudget,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+py_acractuals,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimfieldgeographymappingkey,Column,factouiapfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+Actual,Measure,factouiapfinancials,0.45,Fair,🔶 Several issues to address,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Use spaces or underscores to separate words,No,Partially,No
+Var to Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Total ACR Actual,Measure,factouiapfinancials,1,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+Security (billed + ACR) Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+AI FRA Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Budget,Measure,factouiapfinancials,0.45,Fair,🔶 Several issues to address,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Use spaces or underscores to separate words,No,Partially,No
+Forecast,Measure,factouiapfinancials,0.45,Fair,🔶 Several issues to address,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Consider adding 'Total' to reflect sum( calculation,No,Partially,No
+BDGT,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+FCST,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+YoY QTD,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Actual QTD,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Actual YTD,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Q-1 Growth KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-2 Growth KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-3 Growth KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-4 Growth KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Current YTD,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Total' to reflect sum( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Actual QTD PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual YTD PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+YoY YTD,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Refresh Banner,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Last Refresh,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Landing Page Actual QTD Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Landing Page Budget QTD Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Landing Page Forecast QTD Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Landing Page Actual YTD Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Landing Page VTB YTD Combined,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Landing Page VTB QTD Combined,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Landing Page VTF QTD Combined,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+CCCV Actual,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+MACC Actual,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Memo Commercial Cloud Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Memo Commercial On-Prem Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+# Memo Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# Memo Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# Memo Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI FRA Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI FRA Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Total ACR Forecast,Measure,factouiapfinancials,1,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+Total ACR Budget,Measure,factouiapfinancials,1,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+Security (billed + ACR) Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Security (billed + ACR) Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+CCCV Budget,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+CCCV Forecast,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Memo Commercial Cloud Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Memo Commercial Cloud Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Memo Commercial On-Prem Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Memo Commercial On-Prem Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+AI M365 Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Security Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Builder Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Power Virtual Agents Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Sales Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Service Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Infra Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure Open AI Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Other AI Services Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI Services Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI FRA Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot (Billed) Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI D365 Copilot Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Copilot AI Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI Actual Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual PY,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+AI Infra Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI Services Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure Open AI Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Other AI Services Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI FRA Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI M365 Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Security Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot (Billed) Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI D365 Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Copilot AI Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot - Azure Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Builder Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Power Virtual Agents Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Sales Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Service Copilot Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI Budget Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI Forecast Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI FRA Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI Services Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure Open AI Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Builder Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Copilot AI Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI D365 Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot - Azure Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot (Billed) Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Infra Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI M365 Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Other AI Services Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Power Virtual Agents Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Sales Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Security Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Service Copilot Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Last Closed Month,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Maximum' to reflect max( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Seperator,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Budget Attainment QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Rate' to reflect divide( calculation,No,Yes,No
+Budget Attainment YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Rate' to reflect divide( calculation,No,Yes,No
+Forecast Attainment QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Rate' to reflect divide( calculation,No,Yes,No
+Forecast Attainment YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Rate' to reflect divide( calculation,No,Yes,No
+YoY Base,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+AI Total Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Total Budget,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Total Forecast,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Total VTB,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI Total VTF,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total FCST,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Landing Page Actual Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+AI Total Actual PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI total BDGT,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total Q-1 Growth,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total Q-2 Growth,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total Q-3 Growth,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total Q-4 Growth,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total YOY QTD,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total Actual PY YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI total Actual PY QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI total Actual QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI total Actual YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI total YOY YTD,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total VTB QTD,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+AI total VTB YTD,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Information,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+MACC Budget,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+MACC Forecast,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Landing Page Budget YTD Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+RelativeQuarterId,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+# Memo PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Total ACR PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Security (billed + ACR) PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Memo Commercial Cloud PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+CCCV PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+MACC PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Memo Commercial On-Prem PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+AI FRA PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI FRA PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure AI Services PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Azure Open AI PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Builder PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Copilot AI PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI D365 Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot (Billed) PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI GitHub Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Infra PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI M365 Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Other AI Services PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Power Virtual Agents PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Sales Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Security Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Service Copilot PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+AI Total PY Actual,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI PY Actual Combined,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Refresh Icon,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+AI total VTF QTD,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+# AI Actual Combined1,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI Budget Combined1,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI Forecast Combined1,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+# AI PY Actual Combined1,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual KSA,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Actual Memo,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Actual AI,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Actual KSA QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual AI QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual Memo QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Budget KSA,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Budget Memo,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Budget AI,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Var to Budget KSA,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget AI,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget Memo,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget KSA QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget AI QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget Memo QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Forecast KSA,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose; Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Forecast AI,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Forecast Memo,Measure,factouiapfinancials,0.6,Good,⚠️ Minor improvements needed,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type,Add descriptive words to clarify purpose,No,Yes,No
+Var to Forecast KSA,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast AI,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast Memo,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast KSA QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast AI QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Forecast Memo QTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual KSA YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual AI YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual Memo YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget KSA YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget AI YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Var to Budget Memo YTD,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual AI PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual KSA PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,Consider adding 'Total' to reflect sum( calculation,No,Yes,No
+Actual QTD PY AI,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual Memo PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual QTD PY KSA,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual QTD PY Memo,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+YoY QTD KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+YoY QTD AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+YoY QTD Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Actual YTD KSA PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual YTD AI PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+Actual YTD Memo PY,Measure,factouiapfinancials,0.75,Good,⚠️ Minor improvements needed,Name doesn't clearly reflect calculation type,No improvements needed,No,Yes,No
+YoY YTD KSA,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+YoY YTD AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+YoY YTD Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+FCST KSA,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+BDGT KSA,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Q-1 Growth AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-4 Growth AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-3 Growth AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-2 Growth AI,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+FCST AI,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+BDGT AI,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Test,Measure,factouiapfinancials,0.2,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; No word separators used; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Use spaces or underscores to separate words; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+FCST Memo,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+BDGT Memo,Measure,factouiapfinancials,0.35,Poor,🔴 Major naming issues,Name too short - may not be descriptive enough; Name doesn't clearly reflect calculation type; Lacks clear business context,"Add descriptive words to clarify purpose; Add business domain context (e.g., Sales, Customer, Financial)",No,No,Yes
+Q-4 Growth Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-3 Growth Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-2 Growth Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+Q-1 Growth Memo,Measure,factouiapfinancials,0.5,Fair,🔶 Several issues to address,Name doesn't clearly reflect calculation type; Lacks clear business context,"Consider adding 'Rate' to reflect divide( calculation; Add business domain context (e.g., Sales, Customer, Financial)",No,Partially,No
+dimsalesgeographyhierarchy,Table,dimsalesgeographyhierarchy,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimsalesgeographyhierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+areaid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+salesteamid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimsalesgeographyhierarchykey,Column,dimsalesgeographyhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+atuname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+salesterritoryname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+atuid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+bigareaname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+timezone,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+salesteamname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+levelid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+salesterritoryid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+subregionname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+countryname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsidiaryid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+areaname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+salesunitid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+regionid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+subregionid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+regionname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+bigareaid,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsidiaryname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+salesgroupid,Column,dimsalesgeographyhierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+salesgroupname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+countryshortcd,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+level,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+salesunitname,Column,dimsalesgeographyhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimbusinesshierarchy,Table,dimbusinesshierarchy,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimbusinesshierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+businesssummaryname,Column,dimbusinesshierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+businessspecialgroupingname,Column,dimbusinesshierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+servicesbusiness,Column,dimbusinesshierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+businessid,Column,dimbusinesshierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+businessname,Column,dimbusinesshierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+levelid,Column,dimbusinesshierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+businesssummaryid,Column,dimbusinesshierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+businessspecialgroupingid,Column,dimbusinesshierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimbusinesshierarchykey,Column,dimbusinesshierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+level,Column,dimbusinesshierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimstrategicpillar,Table,dimstrategicpillar,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimstrategicpillar,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+StrategicPillarKey,Column,dimstrategicpillar,1,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+StrategicPillar,Column,dimstrategicpillar,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+DataAndAIFlag,Column,dimstrategicpillar,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+dimsalesdate,Table,dimsalesdate,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimsalesdate,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+dimsalesdatekey,Column,dimsalesdate,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalmonthid,Column,dimsalesdate,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+isytd,Column,dimsalesdate,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+isqtd,Column,dimsalesdate,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalquarterid,Column,dimsalesdate,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fiscalyearid,Column,dimsalesdate,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fiscalquartername,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fiscalmonthname,Column,dimsalesdate,0.55,Fair,🔶 Several issues to address,Inconsistent casing,Consider adding date/time indicator to name; Use consistent casing (PascalCase or snake_case),No,Partially,No
+fiscalyearname,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fiscalyearnumber,Column,dimsalesdate,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+relativeyear,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+relativequarter,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+qtd_1,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+ytd_1,Column,dimsalesdate,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dateid,Column,dimsalesdate,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimmemocustomhierarchy,Table,dimmemocustomhierarchy,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimmemocustomhierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+sortordercategory2,Column,dimmemocustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+category2,Column,dimmemocustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+category1,Column,dimmemocustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+sortordercategory1,Column,dimmemocustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimmemocustomhierarchykey,Column,dimmemocustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+sortordercategory3,Column,dimmemocustomhierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+category3,Column,dimmemocustomhierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimproducthierarchy,Table,dimproducthierarchy,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimproducthierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+superdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+commercialworkload,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+revsumcategoryskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+azureflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+summaryuofa,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+mwsurfaceflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+cloudproductflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+superrevsumdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+reportingrevsumdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+productdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingsummaryrevsumdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isdevices,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+levelid,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+solutionarea,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+allocation,Column,dimproducthierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+productfamilyskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+businessunitskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+productdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+productunitname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingrevsumdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+revsumdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dynamicsworkload,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+superrevsumdivisionname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+revsumcategoryname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+stuworkload,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+commercialcloudflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+detailuofa,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+mwcloudpowerplatformflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+strategicproduct,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+microsoft365e5flag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimproducthierarchykey,Column,dimproducthierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+businessunitname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+productfamilyname,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+superdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+revsumdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+projectcloudflag,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+reportingsummaryrevsumdivisionskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimsolutionareakey,Column,dimproducthierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+level,Column,dimproducthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+productunitskid,Column,dimproducthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimacradjustmenttype,Table,dimacradjustmenttype,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimacradjustmenttype,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+ACRAdjustmentTypeKey,Column,dimacradjustmenttype,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+ACRAdjustmentTypeGroup,Column,dimacradjustmenttype,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+ACRAdjustmentType,Column,dimacradjustmenttype,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+ACRAdjustmentMidGroup,Column,dimacradjustmenttype,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+factmaccfinancials,Table,factmaccfinancials,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,factmaccfinancials,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+dimsalesgeographyhierarchykey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+maccbudget,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+businessid,Column,factmaccfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+maccactuals,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+solutionarea,Column,factmaccfinancials,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsidiaryid,Column,factmaccfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimbusinesshierarchykey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+maccforecast,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimfiscalmonthkey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimproducthierarchykey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimsegmenthierarchykey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimpricinglevelhierarchykey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalmonthid,Column,factmaccfinancials,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimfieldgeographymappingkey,Column,factmaccfinancials,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimsegmenthierarchy,Table,dimsegmenthierarchy,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimsegmenthierarchy,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+strategicsegmentflag,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldsegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldmidsegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldsupersummarysegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+EnterpriseSegmentFlag,Column,dimsegmenthierarchy,0.9,Excellent,✅ Follows best practices,No issues found,No improvements needed,Yes,Yes,No
+stdrptgreportedsubsegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+summarysegmentid,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+eafsectorname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+stbmidsegmentsortkey,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+forecastsegmentcode,Column,dimsegmenthierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+eafsectorid,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fieldforecastsegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+segmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldprimarysegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+sectorname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+sectorid,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fieldsummarysegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+stbmidsegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsegmentid,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+stdrptgmidreportedsubsegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimsegmenthierarchykey,Column,dimsegmenthierarchy,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+summarysegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldcustomprimarysegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldsubsegment,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+segmentid,Column,dimsegmenthierarchy,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+stdrptgsuperreportedsubsegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsegmentname,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+level,Column,dimsegmenthierarchy,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimsolutionarea,Table,dimsolutionarea,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimsolutionarea,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+solutionarea,Column,dimsolutionarea,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimsolutionareakey,Column,dimsolutionarea,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+crmsolutionarea,Column,dimsolutionarea,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimfiscalmonth,Table,dimfiscalmonth,0.35,Poor,🔴 Major naming issues,Table name not descriptive enough; Inconsistent casing; Name doesn't clearly indicate table content,"Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimfiscalmonth,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+isnextfiscalmonth,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalquarterid,Column,dimfiscalmonth,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+isnextfy,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalquartername,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isnextfiscalquarter,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+relativemonth,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+iscurrentfiscalmonth,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalsemesterid,Column,dimfiscalmonth,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+ispreviousfiscalquarter,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+iscurrentfy,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalmonth,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalqtr,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+iscurrentfiscalquarter,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+is2ndnextfiscalquarter,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalmonthname,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isnext3fiscalquarters,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalyearid,Column,dimfiscalmonth,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+monthstartdate,Column,dimfiscalmonth,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+dimfiscalmonthkey,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+ispreviousfy,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalyearname,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fiscalyearnumber,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+ispreviousfiscalmonth,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fiscalsemestername,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fiscalmonthid,Column,dimfiscalmonth,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+relativeyear,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isqtd,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+relativequarter,Column,dimfiscalmonth,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+isytd,Column,dimfiscalmonth,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+dimouiaprefreshtime,Table,dimouiaprefreshtime,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimouiaprefreshtime,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+refreshtime,Column,dimouiaprefreshtime,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dataset,Column,dimouiaprefreshtime,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+ext_sec_userbusiness,Table,ext_sec_userbusiness,0.35,Poor,🔴 Major naming issues,Inconsistent casing; Name doesn't clearly indicate table content,"Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,ext_sec_userbusiness,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+dimbusinesshierarchykey,Column,ext_sec_userbusiness,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+upn,Column,ext_sec_userbusiness,0.4,Fair,🔶 Several issues to address,Column name not descriptive enough; Inconsistent casing,Use more descriptive column names; Use consistent casing (PascalCase or snake_case),No,Partially,No
+ocdmprocesseddate,Column,ext_sec_userbusiness,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+ext_sec_usersubsidiary,Table,ext_sec_usersubsidiary,0.35,Poor,🔴 Major naming issues,Inconsistent casing; Name doesn't clearly indicate table content,"Use PascalCase or snake_case consistently; Add content indicator (e.g., Sales, Customer, Product)",No,No,Yes
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,ext_sec_usersubsidiary,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+upn,Column,ext_sec_usersubsidiary,0.4,Fair,🔶 Several issues to address,Column name not descriptive enough; Inconsistent casing,Use more descriptive column names; Use consistent casing (PascalCase or snake_case),No,Partially,No
+subsidiaryid,Column,ext_sec_usersubsidiary,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+ocdmprocesseddate,Column,ext_sec_usersubsidiary,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimfieldgeographymapping,Table,dimfieldgeographymapping,0.6,Good,⚠️ Minor improvements needed,Table name not descriptive enough; Inconsistent casing,Add descriptive words to clarify table purpose; Use PascalCase or snake_case consistently,No,Yes,No
+RowNumber-2662979B-1795-4F74-8F37-6A1BA8059B61,Column,dimfieldgeographymapping,0.75,Good,⚠️ Minor improvements needed,No issues found,"Add context for numeric column (Amount, Count, Rate, etc.)",No,Yes,No
+mapcomment,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldplanninggeo,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+lastupdated,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+forecastgeo,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldsubsidiary,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldarea,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+timezone,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fieldaccountabilityunit,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+stdrptgreportedsubsegmentname,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+customersalesunitid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+ocdmprocesseddate,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+mcapsfieldgeographyid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+subsidiarycode,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+activesubregionflag,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsidiaryid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+stdrptgreportedsubsegmentid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+areaname,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+customersalesgroupid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+fieldregion,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+fcstarea,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+subsegmentid,Column,dimfieldgeographymapping,0.8,Excellent,✅ Follows best practices,Inconsistent casing,Use consistent casing (PascalCase or snake_case),Yes,Yes,No
+subsidiaryname,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+customersalesgroupname,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+lastupdatedby,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+customersalesunitname,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No
+dimfieldgeographymappingkey,Column,dimfieldgeographymapping,0.55,Fair,🔶 Several issues to address,Inconsistent casing,"Add context for numeric column (Amount, Count, Rate, etc.); Use consistent casing (PascalCase or snake_case)",No,Partially,No
+fieldsubregion,Column,dimfieldgeographymapping,0.7,Good,⚠️ Minor improvements needed,Inconsistent casing,Use consistent casing (PascalCase or snake_case),No,Yes,No

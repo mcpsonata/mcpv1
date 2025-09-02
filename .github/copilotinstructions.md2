@@ -1,0 +1,53 @@
+# Copilot Instructions for Semantic Model Analysis
+
+## Overview
+This document provides instructions for retrieving comprehensive task-related information from Power BI semantic models based on Microsoft's optimization criteria for Copilot integration.
+
+## Detailed Measures Validation Requirements
+
+For every measure in the semantic model, the validation report must display what currently exists (logic, name, type) and whether it meets each criterion: **Standardized Calculation Logic**, **Naming Conventions**, and **Predefined Measures**. If a criterion is satisfied, display its current implementation; if not, provide a clear recommendation for improvement. The goal is to have a fully detailed table showing both existing state and actionable guidance for every measure.
+
+## 🔹 Finalized Table Structure (With Current State + Suggestions)
+
+| **Table Name** | **Measure Name** | **Standardized Calculation Logic (Current)** | **Meets Logic Criteria?** | **Recommendation (Logic)** | **Naming Conventions (Current)** | **Meets Naming Criteria?** | **Recommendation (Naming)** | **Predefined Measure (Current)** | **Meets Predefined Criteria?** | **Recommendation (Predefined)** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sales | Total Sales | SUM(Sales[SalesAmount]) | Yes | ✅ Standard DAX | Total Sales | Yes | ✅ Clear and descriptive | Yes | Yes | ✅ Already predefined KPI |
+| Sales | AvgRating | AVERAGEX(Sales, Sales[Rating]) | No | Simplify calculation | AvgRating | No | Rename to Average_Customer_Rating | No | No | Add as predefined KPI |
+
+## 🔹 Column Logic
+
+### **(Current) Columns**: 
+Show actual logic, naming, or measure type from the semantic model.
+
+### **Meets Criteria? Columns**: 
+Yes/No based on Microsoft Copilot optimization rules.
+
+### **Recommendation Columns**: 
+Concrete action (e.g., simplify, rename, add predefined metric).
+
+## VALIDATION CRITERIA:
+
+### Standardized Calculation Logic
+- **Current**: Display the actual DAX expression
+- **Criteria**: Is the DAX expression clear and simple?
+- **Example GOOD**: `Total Sales = SUM(Sales[SaleAmount])`
+- **Example BAD**: Complex nested calculations with multiple VARs
+- **Recommendation**: Specific simplification suggestions
+
+### Naming Conventions
+- **Current**: Display the actual measure name
+- **Criteria**: Is the measure name descriptive and follows best practices?
+- **Example GOOD**: `Average_Customer_Rating`
+- **Example BAD**: `AvgRating`, abbreviations, special characters
+- **Recommendation**: Specific renaming suggestions
+
+### Predefined Measures
+- **Current**: Identify if it's a standard business measure
+- **Criteria**: Are common business measures present and properly categorized?
+- **Example GOOD**: `Year_To_Date_Sales`, `Month_Over_Month_Growth`
+- **Recommendation**: Classification improvements or additions needed
+
+---
+
+*Last Updated: August 28, 2025*
+*Reference: Microsoft Learn - Power BI Copilot Optimization Guidelines*
